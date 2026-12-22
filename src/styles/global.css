@@ -244,7 +244,7 @@ header {
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
-  gap: clamp(9px, 0.72vw, 13px);
+  gap: 10px;
   color: white;
   font-size: clamp(13px, 0.96vw, 15px);
   font-weight: 500;
@@ -267,12 +267,14 @@ header.hide {
 .pod + .pod:before {
   content: '';
   position: absolute;
-  right: calc(100% - 7px);
-  width: clamp(20px, 1.8vw, 26px);
-  height: 64%;
+  right: calc(100% - 9px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 58%;
   background:
-    radial-gradient(circle at 50% -10%, transparent 33%, #1a1b19 35%) top/100% 51% no-repeat,
-    radial-gradient(circle at 50% 110%, transparent 33%, #1a1b19 35%) bottom/100% 51% no-repeat;
+    radial-gradient(circle at 50% -3px, transparent 10.5px, #1a1b19 11.2px) top / 100% 52% no-repeat,
+    radial-gradient(circle at 50% calc(100% + 3px), transparent 10.5px, #1a1b19 11.2px) bottom / 100% 52% no-repeat;
   z-index: -1;
 }
 .brand {
