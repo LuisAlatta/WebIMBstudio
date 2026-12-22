@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://webimbstudio.pages.dev/sitemap.xml
+Sitemap: https://webimbstudio-b12.pages.dev/sitemap.xml
