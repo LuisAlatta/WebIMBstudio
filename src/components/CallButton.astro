@@ -1,0 +1,11 @@
+---
+import { type Language, translate } from '../data/site'
+import Arrow from './Arrow.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<button class="call"><span>{tr("Book a free call", "Agenda una llamada")}</span><b><Arrow /></b></button>

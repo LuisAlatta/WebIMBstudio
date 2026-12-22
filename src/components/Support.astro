@@ -1,0 +1,91 @@
+---
+import { type Language, translate, content, photo, brand } from '../data/site'
+import Arrow from './Arrow.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+const { tasks } = content[lang]
+---
+<section id="support" class="wrap">
+  <h2>
+    {tr(
+      "Launching is just the beginning. We stay with you ",
+      "El lanzamiento es solo el comienzo. Seguimos contigo ",
+    )}<span class="accent">{tr("after launch,", "tras el lanzamiento,")}</span>{tr(
+      " keep your product fast, safe and up to date, and help you grow it with a strategy built for your business.",
+      " mantenemos tu producto rápido, seguro y al día, y te ayudamos a crecer con una estrategia pensada para tu negocio.",
+    )}
+  </h2>
+  <div class="cards">
+    <article class="reveal">
+      <div class="care-art">
+        <div id="tasks" aria-hidden="true">
+          {[...tasks, ...tasks].map((task) => (
+            <div class="task-row">
+              <span class="task-check">
+                <svg aria-hidden="true"><use href="#check" /></svg>
+              </span>
+              <span>{task}</span>
+            </div>
+          ))}
+        </div>
+        <div class="belt">
+          <img src={brand.mark} alt="" />
+          <span>IMB STUDIO</span>
+        </div>
+      </div>
+      <small>{brand.name} Care</small>
+      <h3>{tr("We don’t disappear", "Seguimos contigo")}<br />{tr("after launch.", "tras el lanzamiento.")}</h3>
+      <p>
+        {tr(
+          "Hosting, updates and support handled by the same team that built your product.",
+          "El mismo equipo que creó tu producto se encarga del hosting, las actualizaciones y el soporte.",
+        )}
+      </p>
+      <div class="tags">
+        <span>Hosting</span>
+        <span>{tr("Maintenance", "Mantenimiento")}</span>
+        <span>{tr("Updates", "Actualizaciones")}</span>
+        <span>{tr("Security", "Seguridad")}</span>
+        <span>{tr("Support", "Soporte")}</span>
+      </div>
+    </article>
+    <article class="reveal">
+      <div class="leads">
+        <div class="funnel">
+          {['avatar-c', 'avatar-a', 'avatar-b', 'avatar-c', 'avatar-a', 'avatar-b'].map((id, i) => (
+            <img
+              src={photo(id)}
+              alt=""
+              loading="lazy"
+              style={{
+                '--top': [10, 6, 23, 7, 12, 38][i] + '%',
+                '--left': [22, 34, 45, 57, 69, 49][i] + '%',
+                '--delay': -i * 0.5 + 's',
+              }}
+            />
+          ))}
+        </div>
+        <div class="ball"><img src={brand.mark} alt="" /></div>
+        <span class="lead-pill">
+          <svg class="lead-ico" aria-hidden="true"><use href="#user-plus" /></svg>
+          {tr("New lead", "Nuevo contacto")}
+        </span>
+      </div>
+      <div class="tags">
+        <span>{tr("Optional · Custom", "Opcional · A medida")}</span>
+      </div>
+      <h3>{tr("Marketing Strategy", "Estrategia de marketing")}</h3>
+      <p>
+        {tr(
+          "A strategy built for your product, goals and budget. No templates.",
+          "Una estrategia pensada para tu producto, tus objetivos y tu presupuesto. Sin plantillas.",
+        )}
+      </p>
+      <button class="more booking">{tr("Ask about it during your call", "Consúltalo en tu llamada")}<Arrow /></button>
+    </article>
+  </div>
+</section>

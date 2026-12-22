@@ -1,0 +1,73 @@
+---
+import { type Language, translate, brand } from '../data/site'
+import CallButton from './CallButton.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-8-8 8 8-8 8" /></symbol>
+  <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7m-8 0h8v8" /></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></symbol>
+  <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" /></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-7v-8h-4v8H3Z" /></symbol>
+  <symbol id="globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" />
+    <ellipse cx="12" cy="12" rx="4" ry="10" />
+    <path d="M2 12h20" />
+  </symbol>
+  <symbol id="talk" viewBox="0 0 24 24">
+    <path d="M4 20.5 5 17a9 9 0 1 1 4 3L4 21Z" />
+    <path d="M9 10h6m-6 4h4" />
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" /></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+  <symbol id="user-plus" viewBox="0 0 24 24">
+    <circle cx="10" cy="8" r="4" />
+    <path d="M3 20a7 7 0 0 1 14 0" />
+    <path d="M19 8v6m-3-3h6" />
+  </symbol>
+</svg>
+<div class="loader" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><img src={brand.mark} alt="" />
+</div>
+<header>
+  <a class="brand pod" href="#home" aria-label={tr("IMB Studio home", "Inicio de IMB Studio")}>
+    <img src={brand.mark} alt={brand.name} />
+  </a>
+  <nav class="pod" aria-label={tr("Main", "Principal")} id="navigation">
+    <a href="#home" class="current" aria-current="location"><svg><use href="#house" /></svg>{tr("Home", "Inicio")}</a>
+    <a href="#work">{tr("Work", "Proyectos")}</a>
+    <a href="#services">{tr("Services", "Servicios")}</a>
+    <a href="#about">{tr("About", "Nosotros")}</a>
+    <a href="#contact">{tr("Contact", "Contacto")}</a>
+  </nav>
+  <div class="languages pod">
+    <button
+      id="language"
+      aria-controls="choices"
+      aria-expanded="false"
+      aria-label={tr("Change language: English", "Cambiar idioma: Español")}
+    >
+      <svg><use href="#globe" /></svg>
+      <span>{tr("EN", "ES")}</span>
+      <svg viewBox="0 0 16 16"><path d="m3 5 5 5 5-5" /></svg>
+    </button>
+    <div hidden id="choices">
+      <a lang="en" href="/en/" class:list={{ selected: lang === 'en' }}>
+        <span>English</span>
+        {lang === 'en' && <svg class="lang-check" aria-hidden="true"><use href="#check" /></svg>}
+      </a>
+      <a lang="es" href="/es/" class:list={{ selected: lang === 'es' }}>
+        <span>Español</span>
+        {lang === 'es' && <svg class="lang-check" aria-hidden="true"><use href="#check" /></svg>}
+      </a>
+    </div>
+  </div>
+  <div class="pod book"><CallButton {lang} /></div>
+  <button class="menu pod" aria-label={tr("Menu", "Menú")} aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+</header>

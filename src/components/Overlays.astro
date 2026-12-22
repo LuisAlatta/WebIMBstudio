@@ -1,0 +1,39 @@
+---
+import { type Language, translate, brand } from '../data/site'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<div class="chat-anchor">
+  <button class="hint">{tr("Hi! Ask me anything about your project.", "¡Hola! Pregúntame sobre tu proyecto.")}</button>
+  <button id="chat" aria-label={tr("Chat with IMB Studio", "Chatear con IMB Studio")} aria-expanded="false">
+    <svg><use href="#talk" /></svg>
+  </button>
+</div>
+<aside hidden aria-label={tr("IMB Studio chat", "Chat de IMB Studio")}>
+  <div class="chat-head">
+    <img src={brand.mark} alt="" />
+    <span>{brand.name}</span>
+    <button class="close" aria-label={tr("Close", "Cerrar")}>
+      <svg aria-hidden="true"><use href="#close" /></svg>
+    </button>
+  </div>
+  <div id="messages" role="log"></div>
+  <div class="suggestions"></div>
+  <form id="chatbox">
+    <input required maxlength="400" aria-label={tr("Message", "Mensaje")} placeholder={tr("Ask a question…", "Haz una pregunta…")} />
+    <button aria-label={tr("Send", "Enviar")}>
+      <svg><use href="#arrow" /></svg>
+    </button>
+  </form>
+</aside>
+<div id="cursor">{tr("View", "Ver")}</div>
+<dialog aria-labelledby="modal-title">
+  <button class="close" aria-label={tr("Close", "Cerrar")}>
+    <svg aria-hidden="true"><use href="#close" /></svg>
+  </button>
+  <div id="detail"></div>
+</dialog>

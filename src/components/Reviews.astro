@@ -1,0 +1,25 @@
+---
+import { type Language, translate, content, photo } from '../data/site'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+const { reviews } = content[lang]
+---
+<section id="reviews" class="wrap">
+  <small>{tr("Testimonials", "Testimonios")}</small>
+  <div class="quote">
+    <blockquote aria-live="polite">{reviews[0].quote}</blockquote>
+    <small id="credit">{reviews[0].name} · {tr("Founder", "Fundador")}, {reviews[0].company}</small>
+  </div>
+  <div id="authors">
+    {reviews.map(({name,photo:id,company,quote,project},i) =>
+      <button class:list={['author',{active:i===0}]} aria-pressed={i===0} data-quote={quote} data-credit={name+' · '+tr('Founder','Fundador')+', '+company} data-case={project}>
+        <img src={photo(id)} alt="" loading="lazy"/><span>{name}</span>
+      </button>
+    )}
+</div>
+  <button id="project" data-project={reviews[0].project} class="more">{tr("View project", "Ver proyecto")}</button>
+</section>

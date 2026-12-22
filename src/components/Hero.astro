@@ -1,0 +1,48 @@
+---
+import { type Language, translate } from '../data/site'
+import CallButton from './CallButton.astro'
+import Arrow from './Arrow.astro'
+import Gallery from './Gallery.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<section id="home">
+  <h1>
+    {tr("From Idea", "De la idea")}<br />
+    {tr("to", "al")} <span class="typed" id="hero-word">{tr("Launch.", "lanzamiento.")}</span>
+  </h1>
+  <Gallery id="showcase" {lang} />
+  <p>
+    {tr(
+      "We design and build websites, apps, SaaS and dashboards, from",
+      "Diseñamos y desarrollamos sitios web, apps, SaaS y paneles, desde",
+    )}<br class="wide" />
+    {tr(
+      "idea to launch. Built to rank on Google and bring you customers.",
+      "la idea hasta el lanzamiento. Hechos para posicionar en Google y traerte clientes.",
+    )}
+  </p>
+  <div class="actions">
+    <CallButton {lang} />
+    <a class="more" href="#work">{tr("View our work", "Ver proyectos")}<Arrow /></a>
+  </div>
+</section>
+<div class="brands wrap">
+  <small>{tr("Brands we’ve built for", "Marcas con las que trabajamos")}</small>
+  <div class="rail">
+    {[0, 1].map((i) => (
+      <div class="logos" aria-hidden={i === 1}>
+        <b>weblix.</b>
+        <b>TDA <sup>ACADEMY</sup></b>
+        <b>Foliota</b>
+        <b>Lumio AI</b>
+        <b>Ayouroam</b>
+        <b>GiveBlood</b>
+      </div>
+    ))}
+  </div>
+</div>

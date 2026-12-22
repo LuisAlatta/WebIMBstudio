@@ -1,0 +1,61 @@
+---
+import { type Language, translate, brand, whatsapp } from '../data/site'
+
+interface Props {
+  lang: Language
+  compact?: boolean
+}
+const { lang, compact = false } = Astro.props
+const tr = translate(lang)
+
+const socialNetworks = [
+  {
+    network: 'Instagram',
+    href: 'https://www.instagram.com/imbinstitute/',
+    svg: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
+  },
+  {
+    network: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/imbinstitute/',
+    svg: '<path d="M7 10v7M7 7v.5M11 17v-4.2a2.5 2.5 0 0 1 5 0V17M11 10v7"/><rect x="3" y="3" width="18" height="18" rx="4"/>',
+  },
+  {
+    network: 'Dribbble',
+    href: 'https://imbinstitute.com/',
+    svg: '<circle cx="12" cy="12" r="9"/><path d="M5.6 6.2c4.4 3.4 7.7 8.4 9.5 14.3M19 6.5c-3.5 3.6-8.4 5.4-15.6 5.5m17.5 1.8c-5.4-1.3-10.3.2-13.9 5"/>',
+  },
+  {
+    network: 'Behance',
+    href: 'https://imbinstitute.com/',
+    svg: '<path d="M4 8h4.2a2 2 0 0 1 0 4H4V8Zm0 4h4.8a2.2 2.2 0 0 1 0 4.4H4V12Zm10.5-3.2h4.2M14 14.2h5.8a2.9 2.9 0 1 0-1.2 2.4"/>',
+  },
+  {
+    network: 'X',
+    href: 'https://imbinstitute.com/',
+    svg: '<path d="M5 4h3.2l4.2 6L17.4 4H19l-5.6 6.8L19.4 20h-3.2l-4.6-6.5L6.2 20H4.6l6-7.2L5 4Z"/>',
+  },
+  {
+    network: 'WhatsApp',
+    href: whatsapp,
+    svg: '<path d="M4 20 5.5 15.8A8.2 8.2 0 1 1 8.5 19L4 20Z"/><path d="M9.5 9.2c.2-.4.5-.4.8-.2l1 1.2c.2.3.1.6-.1.9l-.4.5c.6 1 1.4 1.8 2.4 2.3l.5-.4c.3-.2.6-.3.9-.1l1.2.9c.3.2.3.6.1.9-.6.8-1.8 1.1-2.9.6-2-.8-3.7-2.5-4.4-4.5-.3-1 .1-1.7.9-2.1Z"/>',
+  },
+]
+---
+{socialNetworks.map(({ network, href, svg }) => (
+  <a
+    {href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={tr(`${brand.name} on `, `${brand.name} en `) + network}
+    title={tr(`${brand.name} on `, `${brand.name} en `) + network}
+  >
+    {compact ? (
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={svg} />
+    ) : (
+      <span class="social-link-label">
+        {network}
+        <svg class="ext-arrow" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+      </span>
+    )}
+  </a>
+))}

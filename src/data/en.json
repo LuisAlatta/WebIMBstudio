@@ -1,0 +1,193 @@
+{
+  "projects": [
+    {
+      "title": "Webix Agency",
+      "category": "Digital agency for medical",
+      "year": "2025",
+      "images": [8, 5, 3],
+      "description": "A digital agency helping clinics attract patients. We organised the services around the needs of practice owners and built a direct path from the first visit to a consultation.",
+      "tags": ["Brand identity", "UX research", "Web design"]
+    },
+    {
+      "title": "Foliota",
+      "category": "Invoicing SaaS & mobile app",
+      "year": "2026",
+      "images": [1, 0, 9],
+      "description": "A visual identity and a set of flexible components bring the website, mobile experience and invoicing workspace together.",
+      "tags": ["Branding", "UX / UI", "Mobile"]
+    },
+    {
+      "title": "GiveBlood",
+      "category": "Blood donation app concept",
+      "year": "2025",
+      "images": [8, 5, 7],
+      "description": "From finding a nearby donation centre to tracking donations, each step keeps the next action clear and effortless.",
+      "tags": ["Healthcare", "Mobile", "UX research"]
+    },
+    {
+      "title": "Lumio AI",
+      "category": "AI frontend development SaaS",
+      "year": "2024",
+      "images": [6, 0, 11],
+      "description": "A single workspace for teams using AI. A guided introduction and compact conversation history make it easy to get started and return to earlier work.",
+      "tags": ["SaaS", "Product design", "Development"]
+    },
+    {
+      "title": "Voyra",
+      "category": "Travel companion",
+      "year": "2025",
+      "images": [2, 1, 4],
+      "description": "A travel app that brings flights, stays and activities together. Search by destination, compare options and save the next trip.",
+      "tags": ["Mobile", "Prototype", "UI design"]
+    },
+    {
+      "title": "Vero",
+      "category": "Sportswear store",
+      "year": "2024",
+      "images": [1, 6, 2],
+      "description": "An exploration of mobile shopping, with product filters, quick comparisons and a streamlined checkout.",
+      "tags": ["E-commerce", "Mobile", "UI design"]
+    }
+  ],
+  "services": [
+    {
+      "title": "Idea & Strategy",
+      "subtitle": "Product discovery",
+      "description": "We turn your idea into a clear plan before anything is built.",
+      "tags": ["Research", "Roadmap", "MVP"]
+    },
+    {
+      "title": "UX",
+      "subtitle": "User experience",
+      "description": "We understand your users so your product feels easy from the first click.",
+      "tags": ["User flows", "Wireframes", "Prototype"]
+    },
+    {
+      "title": "UI & Brand",
+      "subtitle": "User interface & identity",
+      "description": "A modern interface with a clear identity, so your product looks professional and builds trust from day one.",
+      "tags": ["UI design", "Brand identity", "Design system"]
+    },
+    {
+      "title": "Development",
+      "subtitle": "Frontend · Backend · API",
+      "description": "We build your product, fast, reliable and ready to grow.",
+      "tags": ["Frontend", "Backend", "API", "CMS", "AI chatbot included"]
+    },
+    {
+      "title": "SEO",
+      "subtitle": "Rank on Google",
+      "description": "We make your website rank on Google so it brings you visitors, leads and customers.",
+      "tags": ["Keywords", "Content", "Backlinks", "Speed"]
+    },
+    {
+      "title": "Security & Speed",
+      "subtitle": "Fast & protected",
+      "description": "Your website loads fast and stays protected.",
+      "tags": ["SSL", "Backups", "Performance"]
+    },
+    {
+      "title": "Launch & Care",
+      "subtitle": "Hosting · Maintenance · Support",
+      "description": "We launch your product and take care of it after.",
+      "tags": ["Hosting", "Updates", "Support"]
+    },
+    {
+      "title": "Marketing Strategy",
+      "subtitle": "Strategy sessions",
+      "description": "A strategy built for your product, goals and budget. No templates.",
+      "tags": ["Optional", "Strategy calls"]
+    }
+  ],
+  "stages": [
+    {
+      "x": 767,
+      "y": 233,
+      "title": "Idea",
+      "description": "We understand your goals."
+    },
+    {
+      "x": 292,
+      "y": 464,
+      "title": "UX",
+      "description": "We design the experience."
+    },
+    {
+      "x": 736,
+      "y": 673,
+      "title": "UI",
+      "description": "We design the interface."
+    },
+    {
+      "x": 302,
+      "y": 852,
+      "title": "Development",
+      "description": "We build the product."
+    },
+    {
+      "x": 727,
+      "y": 1025,
+      "title": "SEO & Security",
+      "description": "Found on Google, fast and safe."
+    },
+    {
+      "x": 405,
+      "y": 1153,
+      "title": "Launch",
+      "description": "Live, and we stay with you."
+    }
+  ],
+  "questions": [
+    {
+      "question": "How much does a project cost?",
+      "answer": "Every project is custom. We share a clear quote after our first call, based on your goals and scope."
+    },
+    {
+      "question": "How long does it take?",
+      "answer": "It depends on the product. We give you a clear timeline after the discovery call."
+    },
+    {
+      "question": "Do you work with international clients?",
+      "answer": "Yes. We work remotely with teams in Latin America, the US, Europe and worldwide, in English and Spanish."
+    },
+    {
+      "question": "Do you add an AI chatbot to the website?",
+      "answer": "Yes. It answers your customers and books appointments automatically, 24/7, even when you are offline."
+    },
+    {
+      "question": "Do you offer support after launch?",
+      "answer": "Yes. IMB Studio Care covers hosting, maintenance, updates, security and ongoing support."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Mehdi Tounnsi",
+      "company": "Webix Agency",
+      "quote": "Clear process, fast delivery and a design that speaks to clinics. IMB Studio turned our idea into a website we’re proud to send to every new client.",
+      "photo": 3,
+      "project": 0
+    },
+    {
+      "name": "Aziz Faliou",
+      "company": "Foliota",
+      "quote": "A partner who thinks like a product owner. IMB Studio shaped the UX, the interface and the brand of Foliota, on web and mobile, with a level of quality we didn’t expect.",
+      "photo": 5,
+      "project": 1
+    },
+    {
+      "name": "Yassine Amrani",
+      "company": "Lumio AI",
+      "quote": "IMB Studio took a complex product and made it feel simple. Our customers now understand what Lumio does from the very first screen.",
+      "photo": 10,
+      "project": 3
+    }
+  ],
+  "tasks": [
+    "Hosting · Live",
+    "Updates · Installed",
+    "Security · Protected",
+    "Backup · Completed",
+    "Performance · Optimized",
+    "Support · Answered"
+  ]
+}

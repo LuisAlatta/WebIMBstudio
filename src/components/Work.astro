@@ -1,0 +1,45 @@
+---
+import { type Language, translate, content, photo } from '../data/site'
+import Arrow from './Arrow.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+const { projects } = content[lang]
+---
+<section class="wrap" id="work">
+  <div class="split reveal">
+    <div>
+      <small>{tr("Selected work", "Proyectos destacados")}</small>
+      <h2>{tr("Real products", "Productos reales")}<br />{tr("for real clients.", "para clientes reales.")}</h2>
+    </div>
+    <div>
+      <p>
+        {tr(
+          "Plus design explorations that show how we think. Every card opens a full case study.",
+          "Además de exploraciones de diseño que muestran cómo pensamos. Cada tarjeta abre el caso completo.",
+        )}
+      </p>
+      <button class="more" id="view-all">{tr("View all projects", "Ver todos los proyectos")}<Arrow /></button>
+    </div>
+  </div>
+  <div id="folders">
+    {projects.slice(0, 4).map(({ title, category, year, images }, index) => (
+      <button class="tile reveal" data-project={index}>
+        {images.map((id) => <img class="photo" src={photo(id)} alt="" loading="lazy" />)}
+        <span class="folder">
+          <span>
+            <strong>{title}</strong>
+            {category}
+          </span>
+          <span>
+            {year}
+            <b class="circle"><Arrow /></b>
+          </span>
+        </span>
+      </button>
+    ))}
+  </div>
+</section>

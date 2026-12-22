@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+*.log
+.vscode/
+/WebIMBstudio.html
+.claude/
+.gemini/
+.codex/
+.cursor/
+.qoder/
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+graphify-out/

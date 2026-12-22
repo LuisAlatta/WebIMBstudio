@@ -1,0 +1,193 @@
+{
+  "projects": [
+    {
+      "title": "Webix Agency",
+      "category": "Agencia digital para clínicas",
+      "year": "2025",
+      "images": [8, 5, 3],
+      "description": "Una agencia digital que ayuda a clínicas a captar pacientes. Organizamos los servicios según las necesidades de cada consultorio y creamos un recorrido claro desde la primera visita hasta la reserva.",
+      "tags": ["Identidad de marca", "Investigación UX", "Diseño web"]
+    },
+    {
+      "title": "Foliota",
+      "category": "SaaS de facturación y app móvil",
+      "year": "2026",
+      "images": [1, 0, 9],
+      "description": "Una identidad visual sólida y un sistema de componentes flexibles que unifican la web, la experiencia móvil y el panel de gestión.",
+      "tags": ["Branding", "UX / UI", "Móvil"]
+    },
+    {
+      "title": "GiveBlood",
+      "category": "Plataforma de donación de sangre",
+      "year": "2025",
+      "images": [8, 5, 7],
+      "description": "Desde ubicar un centro de donación cercano hasta llevar el seguimiento de tus donaciones, cada paso mantiene la siguiente acción clara.",
+      "tags": ["Salud", "Móvil", "Investigación UX"]
+    },
+    {
+      "title": "Lumio AI",
+      "category": "SaaS de desarrollo asistido con IA",
+      "year": "2024",
+      "images": [6, 0, 11],
+      "description": "Un espacio de trabajo unificado para equipos que usan IA, con bienvenida guiada e historial compacto de conversaciones para retomar cada proyecto.",
+      "tags": ["SaaS", "Diseño de producto", "Desarrollo"]
+    },
+    {
+      "title": "Voyra",
+      "category": "App compañera de viajes",
+      "year": "2025",
+      "images": [2, 1, 4],
+      "description": "Una app de viajes que reúne vuelos, alojamiento y actividades. Busca por destino, compara opciones y guarda tu próximo itinerario.",
+      "tags": ["Móvil", "Prototipo", "Diseño de interfaz"]
+    },
+    {
+      "title": "Vero",
+      "category": "Tienda de ropa deportiva",
+      "year": "2024",
+      "images": [1, 6, 2],
+      "description": "Experiencia de compra móvil con filtros rápidos por producto, comparaciones claras y un proceso de pago ágil.",
+      "tags": ["E-commerce", "Móvil", "Diseño de interfaz"]
+    }
+  ],
+  "services": [
+    {
+      "title": "Idea y estrategia",
+      "subtitle": "Descubrimiento de producto",
+      "description": "Convertimos tu idea en un plan claro antes de escribir una sola línea de código.",
+      "tags": ["Investigación", "Hoja de ruta", "MVP"]
+    },
+    {
+      "title": "UX",
+      "subtitle": "Experiencia de usuario",
+      "description": "Entendemos a tus usuarios para que tu producto se sienta intuitivo desde el primer clic.",
+      "tags": ["Flujos de usuario", "Wireframes", "Prototipo"]
+    },
+    {
+      "title": "UI y marca",
+      "subtitle": "Interfaz e identidad visual",
+      "description": "Una interfaz moderna con identidad propia para que tu producto transmita profesionalismo y confianza desde el día uno.",
+      "tags": ["Diseño UI", "Identidad de marca", "Sistema de diseño"]
+    },
+    {
+      "title": "Desarrollo",
+      "subtitle": "Frontend · Backend · API",
+      "description": "Construimos tu producto rápido, confiable y preparado para crecer.",
+      "tags": ["Frontend", "Backend", "API", "CMS", "Chatbot IA incluido"]
+    },
+    {
+      "title": "SEO",
+      "subtitle": "Posicionamiento en Google",
+      "description": "Optimizamos tu sitio web para posicionarse en Google y atraer visitas, contactos y clientes.",
+      "tags": ["Palabras clave", "Contenido", "Enlaces", "Velocidad"]
+    },
+    {
+      "title": "Seguridad y velocidad",
+      "subtitle": "Rápido y protegido",
+      "description": "Tu sitio web carga rápido y se mantiene siempre protegido.",
+      "tags": ["SSL", "Respaldos", "Rendimiento"]
+    },
+    {
+      "title": "Lanzamiento y soporte",
+      "subtitle": "Hosting · Mantenimiento · Soporte",
+      "description": "Publicamos tu producto y nos encargamos de cuidarlo después del lanzamiento.",
+      "tags": ["Hosting", "Actualizaciones", "Soporte"]
+    },
+    {
+      "title": "Estrategia de marketing",
+      "subtitle": "Sesiones estratégicas",
+      "description": "Una estrategia diseñada para tu producto, metas y presupuesto. Sin plantillas genéricas.",
+      "tags": ["Opcional", "Llamadas estratégicas"]
+    }
+  ],
+  "stages": [
+    {
+      "x": 767,
+      "y": 233,
+      "title": "Idea",
+      "description": "Entendemos tus objetivos."
+    },
+    {
+      "x": 292,
+      "y": 464,
+      "title": "UX",
+      "description": "Diseñamos la experiencia."
+    },
+    {
+      "x": 736,
+      "y": 673,
+      "title": "UI",
+      "description": "Diseñamos la interfaz."
+    },
+    {
+      "x": 302,
+      "y": 852,
+      "title": "Desarrollo",
+      "description": "Construimos el producto."
+    },
+    {
+      "x": 727,
+      "y": 1025,
+      "title": "SEO y seguridad",
+      "description": "Visible en Google, rápido y seguro."
+    },
+    {
+      "x": 405,
+      "y": 1153,
+      "title": "Lanzamiento",
+      "description": "En vivo, y seguimos contigo."
+    }
+  ],
+  "questions": [
+    {
+      "question": "¿Cuánto cuesta un proyecto?",
+      "answer": "Cada proyecto es a medida. Te compartimos una cotización clara tras nuestra primera llamada, según tus objetivos y alcance."
+    },
+    {
+      "question": "¿Cuánto tarda el desarrollo?",
+      "answer": "Depende del alcance del producto. Definimos un cronograma claro después de la llamada inicial."
+    },
+    {
+      "question": "¿Trabajan con clientes internacionales?",
+      "answer": "Sí. Trabajamos de forma remota con equipos en Latinoamérica, Estados Unidos, Europa y todo el mundo, en español e inglés."
+    },
+    {
+      "question": "¿Incluyen un chatbot con IA en la web?",
+      "answer": "Sí. Responde a tus clientes y agenda reuniones automáticamente 24/7, incluso cuando no estás conectado."
+    },
+    {
+      "question": "¿Ofrecen soporte después del lanzamiento?",
+      "answer": "Sí. IMB Studio Care cubre hosting, mantenimiento, actualizaciones, seguridad y soporte continuo."
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Mehdi Tounnsi",
+      "company": "Webix Agency",
+      "quote": "Proceso claro, entrega rápida y un diseño pensado para clínicas. IMB Studio convirtió nuestra idea en una web que nos enorgullece enviar a cada nuevo cliente.",
+      "photo": 3,
+      "project": 0
+    },
+    {
+      "name": "Aziz Faliou",
+      "company": "Foliota",
+      "quote": "Un aliado que piensa como dueño del producto. IMB Studio dio forma al UX, la interfaz y la marca de Foliota en web y móvil con un nivel de calidad que superó nuestras expectativas.",
+      "photo": 5,
+      "project": 1
+    },
+    {
+      "name": "Yassine Amrani",
+      "company": "Lumio AI",
+      "quote": "IMB Studio tomó un producto complejo y lo hizo simple. Ahora nuestros clientes entienden qué hace Lumio desde la primera pantalla.",
+      "photo": 10,
+      "project": 3
+    }
+  ],
+  "tasks": [
+    "Hosting · Activo",
+    "Actualizaciones · Listas",
+    "Seguridad · Protegido",
+    "Respaldo · Completo",
+    "Rendimiento · Óptimo",
+    "Soporte · Respondido"
+  ]
+}

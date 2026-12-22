@@ -1,0 +1,49 @@
+---
+import { type Language, translate, photo, brand } from '../data/site'
+import CallButton from './CallButton.astro'
+import Arrow from './Arrow.astro'
+import Gallery from './Gallery.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<div class="brand-lockup wrap reveal">
+  <div class="lockup-word" aria-label={brand.name}>
+    <span>{brand.short}</span>
+    <span class="lockup-coin" aria-hidden="true"><img src={brand.mark} alt="" /></span>
+    <span>Studio</span>
+  </div>
+  <div class="lockup-meta">
+    <small>{tr("Digital product studio", "Estudio de productos digitales")}</small>
+    <i aria-hidden="true"></i>
+    <small>{tr("From idea to launch", "De la idea al lanzamiento")}</small>
+  </div>
+</div>
+<section id="contact">
+  <button class="trust" aria-label={tr("View testimonials", "Ver testimonios")}>
+    <span class="trust-avatars">
+      {[8, 9, 3, 1].map((id) => <img src={photo(id)} alt="" loading="lazy" />)}
+      <b class="trust-count">+5</b>
+    </span>
+    {tr("Brands we’ve built for", "Marcas con las que trabajamos")}
+  </button>
+  <h2>
+    {tr("Have an idea?", "¿Tienes una idea?")}<br />
+    {tr("Let’s", "Vamos a")} <span class="typed" id="cta-word">{tr("launch it.", "lanzarla.")}</span>
+  </h2>
+  <p>
+    {tr("Book a free discovery call. No commitment. We reply", "Agenda una llamada sin costo ni compromiso. Respondemos")}<br />
+    {tr("within 24 hours.", "en menos de 24 horas.")}
+  </p>
+  <div class="actions">
+    <CallButton {lang} />
+    <button class="more message">{tr("Send a message", "Enviar un mensaje")}<Arrow /></button>
+  </div>
+</section>
+<div class="finale">
+  <Gallery id="reel" {lang} />
+  <div class="walker"></div>
+</div>

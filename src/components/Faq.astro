@@ -1,0 +1,47 @@
+---
+import { type Language, translate, content, number, whatsapp, brand } from '../data/site'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+const { questions } = content[lang]
+---
+<section id="faq" class="wrap">
+  <div class="reveal">
+    <small>FAQ</small>
+    <h2>{tr("Questions", "Preguntas")}<br />{tr("founders ask.", "frecuentes.")}</h2>
+    <p>
+      {tr("Still have a question?", "¿Aún tienes dudas?")}
+      <button id="ask">{tr("Ask our assistant", "Pregunta al asistente")}</button>
+      {tr("or", "o")}
+      <a href={whatsapp} target="_blank" rel="noopener">{tr("message us on WhatsApp", "escríbenos por WhatsApp")}</a>.
+    </p>
+  </div>
+  <div id="questions">
+    {questions.map(({ question, answer }, i) => {
+      const open = i === 0
+      return (
+        <div class="question">
+          <div class="answer" id={'answer' + i} aria-hidden={open ? 'false' : 'true'}>
+            <div>
+              <p>
+                <span class="faq-brand">
+                  <span class="faq-mark"><img src={brand.mark} alt="" /></span>
+                  {brand.name}
+                </span>
+                <span>{answer}</span>
+              </p>
+            </div>
+          </div>
+          <button aria-expanded={open ? 'true' : 'false'} aria-controls={'answer' + i}>
+            <span>{number(i)}</span>
+            {question}
+            <i aria-hidden="true"><svg><use href="#plus" /></svg></i>
+          </button>
+        </div>
+      )
+    })}
+  </div>
+</section>

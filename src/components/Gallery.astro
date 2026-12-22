@@ -1,0 +1,33 @@
+---
+import { type Language, content, photo, translate } from '../data/site'
+
+interface Props {
+  lang: Language
+  id: 'showcase' | 'reel'
+}
+const { id, lang } = Astro.props
+const { projects } = content[lang]
+const tr = translate(lang)
+const hero = id === 'showcase'
+const pictures = hero ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11] : [0, 9, 3, 7, 8, 4, 5, 2, 6, 11]
+const projectByPhoto = [3, 1, 5, 0, 4, 0, 3, 2, 0, 1, 0, 3]
+---
+<div {id} class="gallery" role="region" aria-label={tr('Project carousel', 'Carrusel de proyectos')}>
+  {pictures.map((picture, i) => {
+    const project = projectByPhoto[picture]
+    const current = i === (hero ? 3 : 2)
+    return (
+      <button data-project={project} tabindex={current ? 0 : -1} style={`--slot:${i - (hero ? 3 : 2)}`}>
+        <img
+          src={photo(picture)}
+          alt={projects[project].title}
+          draggable="false"
+          width="358"
+          height="358"
+          loading={hero ? 'eager' : 'lazy'}
+          fetchpriority={hero && current ? 'high' : 'auto'}
+        />
+      </button>
+    )
+  })}
+</div>

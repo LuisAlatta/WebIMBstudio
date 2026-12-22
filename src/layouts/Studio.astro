@@ -1,0 +1,82 @@
+---
+import '../styles/global.css'
+import { type Language, translate, content, brand } from '../data/site'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Work from '../components/Work.astro'
+import Services from '../components/Services.astro'
+import Process from '../components/Process.astro'
+import About from '../components/About.astro'
+import Reviews from '../components/Reviews.astro'
+import Support from '../components/Support.astro'
+import Faq from '../components/Faq.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+import Overlays from '../components/Overlays.astro'
+
+interface Props {
+  lang: Language
+}
+const { lang } = Astro.props
+const tr = translate(lang)
+---
+<!doctype html>
+<html {lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f9f9" />
+    <meta
+      name="description"
+      content={tr(
+        "Explore IMB Studio projects, UX/UI design services and digital product development, from idea to launch.",
+        "Descubre los proyectos y servicios de diseño UX/UI y desarrollo de productos digitales de IMB Studio, de la idea al lanzamiento.",
+      )}
+    />
+    <meta name="generator" content={Astro.generator} />
+    <title>{brand.name}® — {tr("Digital Product Studio", "Estudio de productos digitales")}</title>
+    <link rel="icon" href={brand.mark} type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+    />
+    <script is:inline>
+      const legacyLang = new URLSearchParams(location.search).get('lang')
+      if (legacyLang === 'es' || legacyLang === 'en') {
+        location.replace((legacyLang === 'es' ? '/es/' : '/en/') + location.hash)
+      }
+    </script>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
+    <Header {lang} />
+    <main>
+      <Hero {lang} />
+      <Work {lang} />
+      <Services {lang} />
+      <Process {lang} />
+      <About {lang} />
+      <Reviews {lang} />
+      <Support {lang} />
+      <Faq {lang} />
+      <Contact {lang} />
+    </main>
+    <Footer {lang} />
+    <Overlays {lang} />
+    <script
+      type="application/json"
+      id="project-data"
+      is:inline
+      set:html={JSON.stringify(content[lang].projects).replaceAll('<', '\\u003c')}
+    />
+    <script>
+      import '../scripts/ui.js'
+      import '../scripts/motion.js'
+    </script>
+  </body>
+</html>
