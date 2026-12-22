@@ -8,8 +8,11 @@ export function translate(lang: Language) {
 }
 export const brand = {
   name: 'IMB Studio',
+  upper: 'IMB STUDIO',
   short: 'IMB',
-  mark: '/assets/imb-mark.svg',
+  logo: '/assets/imb-logo.webp',
+  logoWide: '/assets/imb-logo-wide.webp',
+  favicon: '/assets/imb-favicon.png',
 }
 export const photo = (id: number | string) => '/assets/' + id + '.webp'
 export const number = (i: number) => String(i + 1).padStart(2, '0')

@@ -13,11 +13,11 @@ const tr = translate(lang)
   <div class="wrap">
     <div class="columns">
       <div>
-        <a href="#home" aria-label={tr("IMB Studio home", "Inicio de IMB Studio")}>
-          <img src={brand.mark} alt={brand.name} />
+        <a href="#home" class="footer-brand-link" aria-label={tr("IMB Studio home", "Inicio de IMB Studio")}>
+          <img src={brand.logoWide} alt={brand.upper} />
         </a>
-        <small>{tr("IMB Studio · Digital Product Studio", "IMB Studio · Estudio de productos digitales")}</small>
-        <small>{tr("©2026 · Peru / Worldwide", "©2026 · Perú / Todo el mundo")}</small>
+        <small>{tr("IMB STUDIO · DIGITAL PRODUCT STUDIO", "IMB STUDIO · ESTUDIO DE PRODUCTOS DIGITALES")}</small>
+        <small>{tr("©2026 · PERU / WORLDWIDE", "©2026 · PERÚ / TODO EL MUNDO")}</small>
       </div>
       <div>
         <small>{tr("Studio", "Estudio")}</small>
@@ -47,5 +47,5 @@ const tr = translate(lang)
       </a>
     </div>
   </div>
-  <canvas aria-label={brand.name} id="dots"></canvas>
+  <canvas aria-label={brand.upper} id="dots"></canvas>
 </footer>

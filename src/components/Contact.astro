@@ -11,9 +11,9 @@ const { lang } = Astro.props
 const tr = translate(lang)
 ---
 <div class="brand-lockup wrap reveal">
-  <div class="lockup-word" aria-label={brand.name}>
+  <div class="lockup-word" aria-label={brand.upper}>
     <span>{brand.short}</span>
-    <span class="lockup-coin" aria-hidden="true"><img src={brand.mark} alt="" /></span>
+    <span class="lockup-coin" aria-hidden="true"><img src={brand.logo} alt="" /></span>
     <span>Studio</span>
   </div>
   <div class="lockup-meta">

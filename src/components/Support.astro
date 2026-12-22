@@ -33,8 +33,7 @@ const { tasks } = content[lang]
           ))}
         </div>
         <div class="belt">
-          <img src={brand.mark} alt="" />
-          <span>IMB STUDIO</span>
+          <img src={brand.logoWide} alt={brand.upper} />
         </div>
       </div>
       <small>{brand.name} Care</small>
@@ -69,7 +68,7 @@ const { tasks } = content[lang]
             />
           ))}
         </div>
-        <div class="ball"><img src={brand.mark} alt="" /></div>
+        <div class="ball"><img src={brand.logo} alt="" /></div>
         <span class="lead-pill">
           <svg class="lead-ico" aria-hidden="true"><use href="#user-plus" /></svg>
           {tr("New lead", "Nuevo contacto")}

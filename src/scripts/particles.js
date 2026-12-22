@@ -2,8 +2,8 @@ import { $, clamp } from './helpers.js'
 
 const canvas = $('#dots')
 const ctx = canvas.getContext('2d')
-const COLS = 228
-const ROWS = 52
+const COLS = 236
+const ROWS = 46
 let points = []
 let pointer = null
 let dirty = true
@@ -17,7 +17,7 @@ function createDots() {
   pen.clearRect(0, 0, COLS, ROWS)
   pen.fillStyle = '#fff'
   pen.font = '700 84px "Geist", "Inter", Arial, sans-serif'
-  const text = 'imb studio'
+  const text = 'IMB STUDIO'
   const m = pen.measureText(text)
   const textW = m.actualBoundingBoxRight + m.actualBoundingBoxLeft
   const textH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent

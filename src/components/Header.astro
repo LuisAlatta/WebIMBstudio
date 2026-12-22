@@ -33,18 +33,20 @@ const tr = translate(lang)
   </symbol>
 </svg>
 <div class="loader" aria-hidden="true">
-  <i></i><i></i><i></i><i></i><i></i><img src={brand.mark} alt="" />
+  <i></i><i></i><i></i><i></i><i></i><img src={brand.logoWide} alt="" />
 </div>
 <header>
   <a class="brand pod" href="#home" aria-label={tr("IMB Studio home", "Inicio de IMB Studio")}>
-    <img src={brand.mark} alt={brand.name} />
+    <img src={brand.logo} alt={brand.upper} width="44" height="44" />
   </a>
   <nav class="pod" aria-label={tr("Main", "Principal")} id="navigation">
-    <a href="#home" class="current" aria-current="location"><svg><use href="#house" /></svg>{tr("Home", "Inicio")}</a>
-    <a href="#work">{tr("Work", "Proyectos")}</a>
-    <a href="#services">{tr("Services", "Servicios")}</a>
-    <a href="#about">{tr("About", "Nosotros")}</a>
-    <a href="#contact">{tr("Contact", "Contacto")}</a>
+    <div class="nav-track">
+      <a href="#home" class="current" aria-current="location"><svg><use href="#house" /></svg><span>{tr("Home", "Inicio")}</span></a>
+      <a href="#work"><span>{tr("Work", "Proyectos")}</span></a>
+      <a href="#services"><span>{tr("Services", "Servicios")}</span></a>
+      <a href="#about"><span>{tr("About", "Nosotros")}</span></a>
+      <a href="#contact"><span>{tr("Contact", "Contacto")}</span></a>
+    </div>
   </nav>
   <div class="languages pod">
     <button
@@ -55,7 +57,7 @@ const tr = translate(lang)
     >
       <svg><use href="#globe" /></svg>
       <span>{tr("EN", "ES")}</span>
-      <svg viewBox="0 0 16 16"><path d="m3 5 5 5 5-5" /></svg>
+      <svg class="chev" viewBox="0 0 16 16"><path d="m3.5 5.5 4.5 4.5 4.5-4.5" /></svg>
     </button>
     <div hidden id="choices">
       <a lang="en" href="/en/" class:list={{ selected: lang === 'en' }}>
