@@ -19,6 +19,24 @@ interface Props {
 }
 const { lang } = Astro.props
 const tr = translate(lang)
+const siteUrl = 'https://webimbstudio.pages.dev'
+const pageUrl = lang === 'es' ? `${siteUrl}/es/` : `${siteUrl}/en/`
+const title = `${brand.name}® — ${tr('Digital Product Studio', 'Estudio de productos digitales')}`
+const description = tr(
+  'Explore IMB Studio projects, UX/UI design services and digital product development, from idea to launch.',
+  'Descubre los proyectos y servicios de diseño UX/UI y desarrollo de productos digitales de IMB Studio, de la idea al lanzamiento.',
+)
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: brand.name,
+  url: pageUrl,
+  description,
+  email: 'info@imbinstitute.com',
+  telephone: '+51941328673',
+  areaServed: 'Worldwide',
+  availableLanguage: ['English', 'Spanish'],
+}
 ---
 <!doctype html>
 <html {lang}>
@@ -26,19 +44,24 @@ const tr = translate(lang)
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f9f9" />
-    <meta
-      name="description"
-      content={tr(
-        "Explore IMB Studio projects, UX/UI design services and digital product development, from idea to launch.",
-        "Descubre los proyectos y servicios de diseño UX/UI y desarrollo de productos digitales de IMB Studio, de la idea al lanzamiento.",
-      )}
-    />
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <title>{brand.name}® — {tr("Digital Product Studio", "Estudio de productos digitales")}</title>
+    <title>{title}</title>
+    <link rel="canonical" href={pageUrl} />
     <link rel="icon" href={brand.mark} type="image/svg+xml" />
-    <link rel="alternate" hreflang="en" href="/en/" />
-    <link rel="alternate" hreflang="es" href="/es/" />
-    <link rel="alternate" hreflang="x-default" href="/" />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="es" href={`${siteUrl}/es/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
