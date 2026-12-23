@@ -1627,7 +1627,9 @@ blockquote:after {
 }
 #authors {
   gap: 0.55vw;
-  height: clamp(42px, 3.4vw, 52px);
+  min-height: clamp(42px, 3.4vw, 52px);
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .author {
   border-radius: 4em;
@@ -1647,7 +1649,9 @@ blockquote:after {
   width: 2.8em;
   height: 2.8em;
   border-radius: 50%;
-  object-fit: cover;
+  background: #fff;
+  padding: 0.32em;
+  object-fit: contain;
   transition: box-shadow 0.35s var(--ease);
 }
 .author.active img {
@@ -2499,8 +2503,12 @@ blockquote:after {
   height: 2.25em;
   width: 2.25em;
   border-radius: 50%;
+  background: #fff;
+  padding: 0.2em;
+  object-fit: contain;
   margin-left: -0.72em;
   border: 0.15em solid white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   transition: 0.5s;
 }
 .trust-count {
@@ -3249,8 +3257,12 @@ dialog .close {
     font-size: 10px;
   }
   #authors {
-    height: 44px;
+    min-height: 44px;
+    height: auto;
     gap: 6px;
+    row-gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .author {
     font-size: 12px;

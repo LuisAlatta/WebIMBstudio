@@ -1,5 +1,5 @@
 ---
-import { type Language, translate, content, photo } from '../data/site'
+import { type Language, translate, content } from '../data/site'
 import Arrow from './Arrow.astro'
 
 interface Props {
@@ -8,32 +8,33 @@ interface Props {
 const { lang } = Astro.props
 const tr = translate(lang)
 const { reviews } = content[lang]
+const creditLabel = (item: (typeof reviews)[number]) => `${item.name}, ${item.role}`
 ---
 <section id="reviews" class="wrap">
   <small>{tr("Testimonials", "Testimonios")}</small>
   <div class="quote">
     <blockquote aria-live="polite">{reviews[0].quote}</blockquote>
-    <small id="credit">{reviews[0].name} · {tr("Founder", "Fundador")}, {reviews[0].company}</small>
+    <small id="credit">{creditLabel(reviews[0])}</small>
   </div>
-  <div id="authors" role="tablist" aria-label={tr("Choose a client", "Elige un cliente")}>
-    {reviews.map(({ name, photo: id, company, quote, project }, i) => (
+  <div id="authors" role="tablist" aria-label={tr("Choose a brand", "Elige una marca")}>
+    {reviews.map((item, i) => (
       <button
         role="tab"
         class:list={['author', { active: i === 0 }]}
         aria-selected={i === 0 ? 'true' : 'false'}
         aria-pressed={i === 0 ? 'true' : 'false'}
-        data-quote={quote}
-        data-credit={name + ' · ' + tr('Founder', 'Fundador') + ', ' + company}
-        data-case={project}
+        data-quote={item.quote}
+        data-credit={creditLabel(item)}
+        data-url={item.url}
       >
-        <img src={photo(id)} alt="" loading="eager" />
-        <span>{name}</span>
+        <img src={item.icon} alt="" loading="lazy" decoding="async" />
+        <span>{item.name}</span>
       </button>
     ))}
   </div>
   <div class="review-progress" aria-hidden="true"><i id="review-bar"></i></div>
-  <button id="project" data-project={reviews[0].project} class="more">
-    <span>{tr("View project", "Ver proyecto")}</span>
+  <a id="project" href={reviews[0].url} target="_blank" rel="noopener noreferrer" class="more">
+    <span>{tr("Visit website", "Visitar sitio web")}</span>
     <Arrow />
-  </button>
+  </a>
 </section>

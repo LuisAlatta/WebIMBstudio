@@ -187,14 +187,15 @@ function selectReview(i, animate = true) {
   if (!target) return
   const changed = i !== activeReview
   activeReview = i
-  const { quote, credit, case: project } = target.dataset
+  const { quote, credit, url } = target.dataset
   authorBtns.forEach((button, index) => {
     const isAct = index === i
     button.classList.toggle('active', isAct)
     button.setAttribute('aria-pressed', String(isAct))
     button.setAttribute('aria-selected', String(isAct))
   })
-  $('#project').dataset.project = project
+  const projectLink = $('#project')
+  if (projectLink && url) projectLink.href = url
 
   const swap = () => {
     $('blockquote').textContent = quote

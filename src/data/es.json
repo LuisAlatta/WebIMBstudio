@@ -161,25 +161,60 @@
   ],
   "reviews": [
     {
-      "name": "Mehdi Tounnsi",
-      "company": "Webix Agency",
-      "quote": "Proceso claro, entrega rápida y un diseño pensado para clínicas. IMB Studio convirtió nuestra idea en una web que nos enorgullece enviar a cada nuevo cliente.",
-      "photo": 3,
-      "project": 0
+      "name": "IMB Institute",
+      "role": "equipo de educación ejecutiva",
+      "quote": "Necesitábamos una plataforma clara para presentar nuestros programas ejecutivos y recibir postulaciones sin fricción. IMB Studio ordenó el catálogo, la experiencia móvil y el contacto de punta a punta.",
+      "icon": "/assets/brands/icons/imb-institute.webp",
+      "url": "https://imbinstitute.edu.pe"
     },
     {
-      "name": "Aziz Faliou",
-      "company": "Foliota",
-      "quote": "Un aliado que piensa como dueño del producto. IMB Studio dio forma al UX, la interfaz y la marca de Foliota en web y móvil con un nivel de calidad que superó nuestras expectativas.",
-      "photo": 5,
-      "project": 1
+      "name": "Marca Peruana",
+      "role": "equipo de iniciativa cultural y social",
+      "quote": "IMB Studio estructuró nuestra web para reunir proyectos, novedades, voluntariado y la feria en un solo lugar, con un panel simple que nuestro equipo actualiza cada semana.",
+      "icon": "/assets/brands/icons/marcaperuana.webp",
+      "url": "https://www.marcaperuana.com"
     },
     {
-      "name": "Yassine Amrani",
-      "company": "Lumio AI",
-      "quote": "IMB Studio tomó un producto complejo y lo hizo simple. Ahora nuestros clientes entienden qué hace Lumio desde la primera pantalla.",
-      "photo": 10,
-      "project": 3
+      "name": "TituLab",
+      "role": "equipo de asesoría de tesis",
+      "quote": "Buscábamos transmitir seriedad académica y facilitar que cada estudiante pidiera asesoría rápido. La nueva web dejó claros los servicios, el equipo y el contacto directo por WhatsApp.",
+      "icon": "/assets/brands/icons/titulab.webp",
+      "url": "https://www.titulab.com"
+    },
+    {
+      "name": "IESL Institute",
+      "role": "equipo de formación profesional",
+      "quote": "Centralizamos cursos, beneficios para la comunidad y nuestro equipo docente en un sitio rápido y fácil de recorrer desde el celular. Ahora nuestra propuesta se entiende mucho mejor.",
+      "icon": "/assets/brands/icons/iesl-institute.svg",
+      "url": "https://ieslinstitute.com"
+    },
+    {
+      "name": "ExpediKids",
+      "role": "equipo de educación infantil",
+      "quote": "La plataforma reúne los módulos descargables, los materiales de apoyo y el registro de participantes en un recorrido sencillo tanto para docentes como para familias.",
+      "icon": "/assets/brands/icons/expedikids.webp",
+      "url": "https://expedikids.com"
+    },
+    {
+      "name": "CIFL",
+      "role": "equipo de formación lingüística",
+      "quote": "Con una estructura más limpia para nuestros programas de inglés y contacto académico directo, hoy los estudiantes entienden su ruta de aprendizaje en segundos.",
+      "icon": "/assets/brands/icons/cifl.webp",
+      "url": "https://cifoli.com"
+    },
+    {
+      "name": "Habilab",
+      "role": "equipo de habilidades y liderazgo",
+      "quote": "Necesitábamos un sitio cercano y dinámico para explicar talleres, mentorías y sumar aliados y voluntarios. El resultado refleja bien nuestra identidad y facilita postular.",
+      "icon": "/assets/brands/icons/habilab.webp",
+      "url": "https://thehabilab.com"
+    },
+    {
+      "name": "Amerandú",
+      "role": "equipo de club de lectura",
+      "quote": "IMB Studio dio forma digital a nuestro club de lectura latinoamericano respetando la identidad visual de la marca y dejando clara la invitación a participar en la comunidad.",
+      "icon": "/assets/brands/icons/amerandu.webp",
+      "url": "https://amerandu.com"
     }
   ],
   "tasks": [
