@@ -1461,8 +1461,8 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  mask-image: linear-gradient(black 71%, transparent);
-  object-position: center 20%;
+  mask-image: linear-gradient(black 78%, transparent);
+  object-position: center 10%;
 }
 #badge:after {
   content: '';
