@@ -1794,30 +1794,40 @@ blockquote:after {
 }
 .finale {
   position: relative;
-  padding: 13vw 0 7vw;
+  padding: 6.5vw 0 4.5vw;
+}
+#reel-stage {
+  position: relative;
+  width: 100%;
+  height: 27vw;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+#reel-stage.dragging {
+  cursor: grabbing;
+}
+#reel-canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+#reel-stage.webgl #reel-canvas {
+  display: block;
+}
+#reel-stage.webgl .reel-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 #reel {
   height: 22vw;
 }
 #reel button {
   width: 24%;
-}
-.walker {
-  position: absolute;
-  pointer-events: none;
-  bottom: 1.6vw;
-  left: 50%;
-  translate: -50%;
-  width: 15.7vw;
-  aspect-ratio: 100/220;
-  background: url('/assets/stride.webp') 0 0 / 2500% 100% no-repeat;
-  animation: walk 1.667s steps(25) infinite;
-  filter: drop-shadow(0 0.28vw 0.3vw #0002);
-}
-@keyframes walk {
-  to {
-    background-position-x: 104.166667%;
-  }
 }
 footer {
   position: relative;
@@ -2624,17 +2634,16 @@ dialog .close {
     display: none;
   }
   .finale {
-    padding: 26vw 0 15vw;
+    padding: 16vw 0 10vw;
+  }
+  #reel-stage {
+    height: 54vw;
   }
   #reel {
     height: 48vw;
   }
   #reel button {
     width: 49.6%;
-  }
-  .walker {
-    width: 34vw;
-    bottom: 3vw;
   }
   footer {
     padding-top: 48px;

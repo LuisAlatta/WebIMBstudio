@@ -44,6 +44,10 @@ const tr = translate(lang)
   </div>
 </section>
 <div class="finale">
-  <Gallery id="reel" {lang} />
-  <div class="walker"></div>
+  <div id="reel-stage" role="region" aria-label={tr("Project gallery", "Galería de proyectos")}>
+    <canvas id="reel-canvas" aria-hidden="true"></canvas>
+    <div class="reel-fallback">
+      <Gallery id="reel" {lang} />
+    </div>
+  </div>
 </div>

@@ -1,5 +1,6 @@
 import { $, all, clamp, reduced, tr, mobile } from './helpers.js'
 import { carousel } from './carousel.js'
+import { initReel3D } from './reel3d.js'
 import { drawDots } from './particles.js'
 
 function typewriter(selector, words, delay) {
@@ -47,7 +48,8 @@ typewriter(
 
 const started = performance.now()
 const hero = carousel('#showcase', true)
-const reel = carousel('#reel', false)
+const reel3d = initReel3D()
+const reel = reel3d || carousel('#reel', false)
 const stages = all('.step').map((el) => [Number(el.dataset.x), Number(el.dataset.y)])
 const path = $('.route path'),
   tip = $('.route circle'),
