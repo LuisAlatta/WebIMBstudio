@@ -42,6 +42,8 @@ void main() {
 const LENS_FRAG = `
 precision highp float;
 uniform sampler2D uScene;
+uniform sampler2D uCenterScene;
+uniform float uCenterHeight;
 uniform vec2 uViewport;
 uniform vec2 uPadding;
 uniform float uLensStrength;
@@ -55,6 +57,14 @@ const vec3 BG_COLOR = vec3(0.9473065, 0.9473065, 0.9473065);
 
 vec2 toPaddedUv(vec2 uv) {
   return (uv * uViewport + uPadding) / (uViewport + 2.0 * uPadding);
+}
+
+// Read the non-distorted strip from a separate supersampled texture, rather
+// than upscaling the resolution-capped padded texture used for the glass rim.
+vec3 sampleCenter(vec2 uv) {
+  vec2 centerUv = vec2(uv.x, (uv.y - 0.5) * uViewport.y / uCenterHeight + 0.5);
+  if (centerUv.y < 0.0 || centerUv.y > 1.0) return BG_COLOR;
+  return texture2D(uCenterScene, centerUv).rgb;
 }
 
 void main() {
@@ -101,8 +111,8 @@ void main() {
   vec2 perpUv = vec2(-radDir.y / aspect, radDir.x) * (0.009 * blurAmt);
 
   if (length(uvOffset) < 0.00005 && blurAmt < 0.001) {
-    vec4 base = texture2D(uScene, toPaddedUv(vUv));
-    gl_FragColor = vec4(mix(BG_COLOR, base.rgb, outerFade), 1.0);
+    vec3 base = sampleCenter(vUv);
+    gl_FragColor = vec4(mix(BG_COLOR, base, outerFade), 1.0);
   } else {
     float rAcc = 0.0;
     float gAcc = 0.0;
@@ -144,6 +154,8 @@ void main() {
 const CARD_ASPECT = 1.509
 const PAD_RATIO = 0.52
 const MAX_RT_PIXELS = 4_800_000
+const MAX_CENTER_PIXELS = 4_000_000
+const CENTER_OVERSAMPLE = 1.5
 
 export function initHeroLens() {
   const stage = $('#hero-lens-stage')
@@ -173,12 +185,15 @@ export function initHeroLens() {
   const flatScene = new THREE.Scene()
   const flatCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20)
   flatCamera.position.z = 5
+  const centerCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20)
+  centerCamera.position.z = 5
   const postScene = new THREE.Scene()
   const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
   postCamera.position.z = 1
 
   const sharedGeo = new THREE.PlaneGeometry(1, 1)
   const loader = new THREE.TextureLoader()
+  const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8)
   const textures = []
   const materials = []
   const cardGroups = [] // 3 repeated copies x count
@@ -195,9 +210,12 @@ export function initHeroLens() {
       }
     })
     tex.colorSpace = THREE.SRGBColorSpace
-    tex.minFilter = THREE.LinearFilter
+    // The 1500px source cards are commonly displayed at 250–470 CSS px.
+    // Mipmaps + trilinear filtering retain detail without downsampling shimmer.
+    tex.minFilter = THREE.LinearMipmapLinearFilter
     tex.magFilter = THREE.LinearFilter
-    tex.generateMipmaps = false
+    tex.generateMipmaps = true
+    tex.anisotropy = maxAnisotropy
     textures.push(tex)
   }
 
@@ -238,6 +256,16 @@ export function initHeroLens() {
   })
   renderTarget.texture.colorSpace = THREE.LinearSRGBColorSpace
 
+  const centerTarget = new THREE.WebGLRenderTarget(1, 1, {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat,
+    type: THREE.UnsignedByteType,
+    depthBuffer: false,
+    stencilBuffer: false,
+  })
+  centerTarget.texture.colorSpace = THREE.LinearSRGBColorSpace
+
   const postGeo = new THREE.PlaneGeometry(2, 2)
   const postMat = new THREE.ShaderMaterial({
     vertexShader: LENS_VERT,
@@ -245,6 +273,8 @@ export function initHeroLens() {
     transparent: true,
     uniforms: {
       uScene: { value: renderTarget.texture },
+      uCenterScene: { value: centerTarget.texture },
+      uCenterHeight: { value: 1 },
       uViewport: { value: new THREE.Vector2(1, 1) },
       uPadding: { value: new THREE.Vector2(0, 0) },
       uLensStrength: { value: reduced ? 1 : 0 },
@@ -306,20 +336,30 @@ export function initHeroLens() {
     padX = vw * PAD_RATIO
     padY = vh * PAD_RATIO
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const maxTextureSize = renderer.capabilities.maxTextureSize
+    const dpr = Math.min(window.devicePixelRatio || 1, 2, maxTextureSize / vw, maxTextureSize / vh)
     renderer.setPixelRatio(dpr)
     renderer.setSize(vw, vh, false)
 
-    // Cap padded render target area to avoid excess GPU memory
-    let rtW = Math.max(2, Math.round((vw + 2 * padX) * dpr))
-    let rtH = Math.max(2, Math.round((vh + 2 * padY) * dpr))
-    const pixels = rtW * rtH
-    if (pixels > MAX_RT_PIXELS) {
-      const k = Math.sqrt(MAX_RT_PIXELS / pixels)
-      rtW = Math.max(2, Math.round(rtW * k))
-      rtH = Math.max(2, Math.round(rtH * k))
-    }
-    renderTarget.setSize(rtW, rtH)
+    // Preserve the existing padded buffer and optical effect on both rims.
+    const paddedW = vw + 2 * padX
+    const paddedH = vh + 2 * padY
+    const paddedRatio = Math.min(dpr, Math.sqrt(MAX_RT_PIXELS / (paddedW * paddedH)),
+      maxTextureSize / paddedW, maxTextureSize / paddedH)
+    renderTarget.setSize(Math.max(2, Math.floor(paddedW * paddedRatio)), Math.max(2, Math.floor(paddedH * paddedRatio)))
+
+    // Supersample only the center strip to avoid spending GPU memory on
+    // unused vertical padding. Include enough room for the entrance animation.
+    const centerHeight = Math.min(vh, cardH * 1.8)
+    const centerRatio = Math.min(dpr * CENTER_OVERSAMPLE, Math.sqrt(MAX_CENTER_PIXELS / (vw * centerHeight)),
+      maxTextureSize / vw, maxTextureSize / centerHeight)
+    centerTarget.setSize(Math.max(2, Math.floor(vw * centerRatio)), Math.max(2, Math.floor(centerHeight * centerRatio)))
+    centerCamera.left = -vw / 2
+    centerCamera.right = vw / 2
+    centerCamera.top = centerHeight / 2
+    centerCamera.bottom = -centerHeight / 2
+    centerCamera.updateProjectionMatrix()
+    postMat.uniforms.uCenterHeight.value = centerHeight
 
     flatCamera.left = -vw / 2 - padX
     flatCamera.right = vw / 2 + padX
@@ -549,7 +589,12 @@ export function initHeroLens() {
     renderer.clear()
     renderer.render(flatScene, flatCamera)
 
-    // Pass 2: fullscreen liquid-glass refraction & 12-tap RGB dispersion shader
+    // Pass 2: high-resolution flat strip for the undistorted central area.
+    renderer.setRenderTarget(centerTarget)
+    renderer.clear()
+    renderer.render(flatScene, centerCamera)
+
+    // Pass 3: compose the sharp center with the original liquid-glass rim.
     renderer.setRenderTarget(null)
     renderer.clear()
     renderer.render(postScene, postCamera)
@@ -584,6 +629,7 @@ export function initHeroLens() {
     materials.forEach((m) => m.dispose())
     textures.forEach((t) => t.dispose())
     renderTarget.dispose()
+    centerTarget.dispose()
     renderer.dispose()
   }
 
