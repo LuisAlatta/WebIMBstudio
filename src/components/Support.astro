@@ -85,12 +85,12 @@ const doubled = [...tasks, ...tasks]
           </svg>
           <div class="funnel-avatars" aria-hidden="true">
             {[
-              { id: 'avatar-c', top: '16%', left: '25%', bg: '#dceeff', delay: '0s' },
-              { id: 'avatar-a', top: '8%', left: '38%', bg: '#e6f2ff', delay: '-0.8s' },
-              { id: 'avatar-b', top: '20%', left: '50%', bg: '#d6e6ff', delay: '-1.6s' },
-              { id: 'avatar-c', top: '9%', left: '62%', bg: '#cce4ff', delay: '-2.2s' },
-              { id: 'avatar-a', top: '18%', left: '74%', bg: '#e8effa', delay: '-0.4s' },
-              { id: 'avatar-b', top: '38%', left: '46%', bg: '#d8ebff', delay: '-1.2s' },
+              { id: 'avatar-c', top: '26%', left: '28%', bg: '#dceeff', delay: '0s' },
+              { id: 'avatar-a', top: '19%', left: '40%', bg: '#e6f2ff', delay: '-0.8s' },
+              { id: 'avatar-b', top: '33%', left: '53%', bg: '#d6e6ff', delay: '-1.6s' },
+              { id: 'avatar-c', top: '19%', left: '63%', bg: '#cce4ff', delay: '-2.2s' },
+              { id: 'avatar-a', top: '28%', left: '74%', bg: '#e8effa', delay: '-0.4s' },
+              { id: 'avatar-b', top: '57%', left: '44%', bg: '#d8ebff', delay: '-1.2s' },
             ].map((a) => (
               <span class="funnel-av" style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--delay:${a.delay}`}>
                 <img src={photo(a.id)} alt="" loading="eager" decoding="async" />
@@ -102,8 +102,8 @@ const doubled = [...tasks, ...tasks]
           </div>
           <div class="ball"><img src={brand.logo} alt="" /></div>
           <div class="lead-stream" aria-hidden="true">
-            {[0, 1, 2].map((idx) => (
-              <span class="lead-pill" style={`--ld:${-idx * 1.4}s`}>
+            {[0, 1].map((idx) => (
+              <span class="lead-pill" style={`--ld:${-idx * 2.3}s`}>
                 <span class="lead-badge"><svg class="lead-ico"><use href="#user-plus" /></svg></span>
                 {tr("New lead", "Nuevo contacto")}
               </span>
