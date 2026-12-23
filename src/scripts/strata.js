@@ -136,12 +136,14 @@ export function initStrata() {
     W = Math.max(1, Math.round(width))
     H = Math.max(1, Math.round(height))
     const step = W < 420 ? Math.max(8, Math.round(W / 24)) : 16
-    cols = Math.max(8, Math.ceil(W / step))
-    rows = Math.max(8, Math.ceil(H / step))
+    const innerCols = Math.max(8, Math.ceil(W / step))
+    const innerRows = Math.max(8, Math.ceil(H / step))
+    cols = innerCols + 2
+    rows = innerRows + 2
     nx = cols + 1
     ny = rows + 1
-    dx = W / cols
-    dy = H / rows
+    dx = W / innerCols
+    dy = H / innerRows
 
     const vertCount = nx * ny
     if (n0.length !== vertCount) {
@@ -170,13 +172,14 @@ export function initStrata() {
     const noiseScale = 230 * scaleFactor
     minArea = Math.pow(45 * scaleFactor, 2) * 0.25
 
+    // Pad grid by 1 sentinel cell outside [0..W, 0..H] so outer -1e9 frame sits off-canvas (no side/bottom slivers)
     for (let gy = 0; gy < ny; gy++) {
-      const py = gy * dy
-      const sy = py / noiseScale
+      const py = (gy - 1) * dy
+      const sy = clamp(py, 0, H) / noiseScale
       const rowOff = gy * nx
       for (let gx = 0; gx < nx; gx++) {
-        const px = gx * dx
-        const sx = px / noiseScale
+        const px = (gx - 1) * dx
+        const sx = clamp(px, 0, W) / noiseScale
         const idx = rowOff + gx
         n0[idx] = strataWarpedNoise(sx, sy, 1)
         n1[idx] = strataWarpedNoise(sx, sy, 138.13)
@@ -272,7 +275,7 @@ export function initStrata() {
     for (let cy = 0; cy < rows; cy++) {
       const row0 = cy * nx
       const row1 = row0 + nx
-      const y0 = cy * dy
+      const y0 = (cy - 1) * dy
       const y1 = y0 + dy
       const hRow0 = cy * cols
       const hRow1 = hRow0 + cols
@@ -292,7 +295,7 @@ export function initStrata() {
 
         if (mask === 0 || mask === 15) continue
 
-        const x0 = cx * dx
+        const x0 = (cx - 1) * dx
         const x1 = x0 + dx
 
         const needT = (mask & 8) !== ((mask & 4) << 1)
@@ -379,7 +382,9 @@ export function initStrata() {
       }
     }
 
-    const parts = [`M0 0 H${round1(W)} V${round1(H)} H0 Z`]
+    const padX = round1(dx * 2)
+    const padY = round1(dy * 2)
+    const parts = [`M${-padX} ${-padY} H${round1(W + padX)} V${round1(H + padY)} H${-padX} Z`]
 
     for (let i = 0; i < touchedCount; i++) {
       const start = touched[i]
@@ -458,17 +463,17 @@ export function initStrata() {
       const invR2 = 1 / Math.max(1, radius * radius)
       const curAmp = drop.amp * Math.pow(drop.r0 / radius, 0.9) * smootherstep(1 - age)
 
-      const gx0 = Math.max(1, Math.floor((drop.x - radius) / dx))
-      const gx1 = Math.min(cols - 1, Math.ceil((drop.x + radius) / dx))
-      const gy0 = Math.max(1, Math.floor((drop.y - radius) / dy))
-      const gy1 = Math.min(rows - 2, Math.ceil((drop.y + radius) / dy))
+      const gx0 = Math.max(1, Math.floor((drop.x - radius) / dx) + 1)
+      const gx1 = Math.min(cols - 1, Math.ceil((drop.x + radius) / dx) + 1)
+      const gy0 = Math.max(1, Math.floor((drop.y - radius) / dy) + 1)
+      const gy1 = Math.min(rows - 2, Math.ceil((drop.y + radius) / dy) + 1)
 
       for (let gy = gy0; gy <= gy1; gy++) {
-        const yDiff = gy * dy - drop.y
+        const yDiff = (gy - 1) * dy - drop.y
         const yDiff2 = yDiff * yDiff
         const rowOff = gy * nx
         for (let gx = gx0; gx <= gx1; gx++) {
-          const xDiff = gx * dx - drop.x
+          const xDiff = (gx - 1) * dx - drop.x
           const dist2 = (xDiff * xDiff + yDiff2) * invR2
           if (dist2 < 1) {
             const oneMinus = 1 - dist2
@@ -524,7 +529,7 @@ export function initStrata() {
     const threshold = H * (1.22 - 1.5 * progress) - velocity * 0.55 * ampH
 
     for (let gy = 0; gy < ny; gy++) {
-      const py = gy * dy
+      const py = (gy - 1) * dy
       const rowOff = gy * nx
       const isOuterY = gy === 0 || gy === rows
       const isPenultimateY = gy === rows - 1
