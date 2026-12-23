@@ -2814,61 +2814,133 @@ aside {
 }
 dialog {
   padding: 0;
-  width: min(690px, 94vw);
-  max-height: 89svh;
+  width: min(720px, 92vw);
+  max-height: 88svh;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(25, 27, 25, 0.06);
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 dialog::backdrop {
-  background: #10121088;
-  backdrop-filter: blur(6px);
+  background: rgba(12, 14, 12, 0.56);
+  backdrop-filter: blur(8px);
 }
 dialog .close {
-  position: sticky;
-  top: 16px;
-  float: right;
-  margin: 16px 16px -54px auto;
-  z-index: 1;
+  position: absolute;
+  top: clamp(18px, 2.2vw, 26px);
+  right: clamp(18px, 2.2vw, 26px);
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  z-index: 4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+dialog .close:hover {
+  background: var(--lime);
+  transform: scale(1.06);
 }
 #detail {
-  padding: clamp(24px, 4vw, 54px);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: clamp(28px, 3.6vw, 44px);
+}
+#detail::-webkit-scrollbar {
+  display: none;
+}
+#detail > small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin: 0;
+  padding-right: 52px;
 }
 #detail h2 {
-  font-size: clamp(30px, 4vw, 54px);
-  margin: 20px 0;
+  font-size: clamp(30px, 3.8vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  margin: 12px 52px 16px 0;
 }
 #detail h3 {
   font-size: 25px;
   margin: 1.5em 0 0.5em;
 }
-#detail small {
-  font-size: 12px;
-  margin-right: 24px;
+#detail > p {
+  font-size: clamp(15px, 1.05vw, 16.5px);
+  line-height: 1.6;
+  max-width: 58ch;
+  margin: 0;
 }
 #detail .tags {
-  font-size: 14px;
-  margin: 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  margin: 22px 0 0;
 }
-#detail .call {
-  margin-top: 24px;
-  font-size: 14px;
-}
-#detail img {
-  width: 100%;
-  border-radius: 16px;
-  margin-top: 22px;
-}
-#detail .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  text-align: left;
+#detail .tags span {
+  padding: 0.45em 0.95em;
 }
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 14px 22px;
+  margin-top: 26px;
+}
+#detail .call {
+  margin-top: 0;
+  font-size: 14px;
+}
+#detail #inquiry .call {
+  margin-top: 12px;
+}
+#detail .modal-actions .more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+  height: 3.35em;
+  padding: 0 0.2em;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+#detail > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid rgba(25, 27, 25, 0.08);
+  margin-top: 28px;
+}
+#detail .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  margin-top: 14px;
+  text-align: left;
+}
+#detail h2 + .grid {
+  margin-top: 22px;
 }
 #detail .grid button {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
   text-align: left;
 }
 #detail .case-title {
@@ -2876,13 +2948,20 @@ dialog .close {
   align-items: center;
   gap: 0.35em;
   font-weight: 500;
+  line-height: 1.2;
 }
 #detail .grid img {
-  margin: 8px 0;
-  transition: 0.3s;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 27, 25, 0.08);
+  margin: 0;
+  transition: transform 0.35s var(--ease);
 }
 #detail .grid button:hover img {
-  scale: 0.97;
+  transform: scale(0.975);
 }
 #detail label {
   display: block;
@@ -3524,6 +3603,27 @@ dialog .close {
   }
   .hint {
     display: none;
+  }
+  dialog {
+    width: 94vw;
+    border-radius: 22px;
+  }
+  dialog .close {
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+  }
+  #detail {
+    padding: 24px 20px;
+  }
+  #detail h2 {
+    font-size: 28px;
+    margin: 10px 44px 12px 0;
+  }
+  #detail .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 @media (max-width: 380px) {

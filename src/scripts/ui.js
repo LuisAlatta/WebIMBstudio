@@ -156,7 +156,7 @@ function show(html) {
   $('#detail').innerHTML = html
   $('#detail h2').id = 'modal-title'
   if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
+  $('#detail').scrollTop = 0
   $('dialog .close').focus({ preventScroll: true })
 }
 $('dialog .close').onclick = () => dialog.close()
