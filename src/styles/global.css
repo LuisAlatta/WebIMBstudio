@@ -1141,7 +1141,7 @@ footer small:before,
   align-items: center;
   gap: clamp(14px, 1.4vw, 22px);
 }
-.strata-paper-copy small {
+#process .strata-paper-copy small {
   display: inline-flex;
   align-items: center;
   gap: 0.65em;
@@ -1150,8 +1150,8 @@ footer small:before,
   text-transform: uppercase;
   color: var(--green);
 }
-.strata-paper-copy small:before {
-  background: currentColor;
+#process .strata-paper-copy small:before {
+  background: var(--green);
 }
 .strata-paper-copy h2 {
   margin: 0;
