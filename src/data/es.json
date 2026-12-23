@@ -1,52 +1,40 @@
 {
   "projects": [
     {
-      "title": "Webix Agency",
-      "category": "Agencia digital para clínicas",
+      "title": "IMB Institute",
+      "category": "Plataforma de educación ejecutiva",
       "year": "2025",
-      "images": [8, 5, 3],
-      "description": "Una agencia digital que ayuda a clínicas a captar pacientes. Organizamos los servicios según las necesidades de cada consultorio y creamos un recorrido claro desde la primera visita hasta la reserva.",
-      "tags": ["Identidad de marca", "Investigación UX", "Diseño web"]
+      "url": "https://imbinstitute.edu.pe",
+      "images": ["projects/imb-institute-1", "projects/imb-institute-2", "projects/imb-institute-3"],
+      "description": "Plataforma educativa diseñada para presentar programas de alta especialización, becas y alianzas institucionales con navegación clara en escritorio y móvil, catálogo filtrable y flujo directo de postulación.",
+      "tags": ["UX / UI", "Desarrollo web", "Catálogo educativo", "Móvil"]
     },
     {
-      "title": "Foliota",
-      "category": "SaaS de facturación y app móvil",
+      "title": "Marca Peruana",
+      "category": "Plataforma cultural y social",
       "year": "2026",
-      "images": [1, 0, 9],
-      "description": "Una identidad visual sólida y un sistema de componentes flexibles que unifican la web, la experiencia móvil y el panel de gestión.",
-      "tags": ["Branding", "UX / UI", "Móvil"]
+      "url": "https://www.marcaperuana.com",
+      "images": ["projects/marcaperuana-1", "projects/marcaperuana-2", "projects/marcaperuana-3"],
+      "description": "Sitio web institucional que integra proyectos sociales, novedades, convocatoria de voluntarios y feria en un solo lugar, respaldado por un panel administrativo sencillo para actualizar contenido desde el navegador.",
+      "tags": ["Diseño web", "Panel admin", "CMS", "Responsive"]
     },
     {
-      "title": "GiveBlood",
-      "category": "Plataforma de donación de sangre",
+      "title": "TituLab",
+      "category": "Web de asesoría académica",
       "year": "2025",
-      "images": [8, 5, 7],
-      "description": "Desde ubicar un centro de donación cercano hasta llevar el seguimiento de tus donaciones, cada paso mantiene la siguiente acción clara.",
-      "tags": ["Salud", "Móvil", "Investigación UX"]
+      "url": "https://www.titulab.com",
+      "images": ["projects/titulab-1", "projects/titulab-2", "projects/titulab-3"],
+      "description": "Plataforma orientada a estudiantes y tesistas con presentación clara del equipo, servicios por etapa de investigación, blog metodológico y contacto inmediato por WhatsApp para agilizar cada consulta.",
+      "tags": ["Identidad digital", "UX / UI", "Blog", "SEO"]
     },
     {
-      "title": "Lumio AI",
-      "category": "SaaS de desarrollo asistido con IA",
-      "year": "2024",
-      "images": [6, 0, 11],
-      "description": "Un espacio de trabajo unificado para equipos que usan IA, con bienvenida guiada e historial compacto de conversaciones para retomar cada proyecto.",
-      "tags": ["SaaS", "Diseño de producto", "Desarrollo"]
-    },
-    {
-      "title": "Voyra",
-      "category": "App compañera de viajes",
+      "title": "ExpediKids",
+      "category": "Plataforma de educación infantil",
       "year": "2025",
-      "images": [2, 1, 4],
-      "description": "Una app de viajes que reúne vuelos, alojamiento y actividades. Busca por destino, compara opciones y guarda tu próximo itinerario.",
-      "tags": ["Móvil", "Prototipo", "Diseño de interfaz"]
-    },
-    {
-      "title": "Vero",
-      "category": "Tienda de ropa deportiva",
-      "year": "2024",
-      "images": [1, 6, 2],
-      "description": "Experiencia de compra móvil con filtros rápidos por producto, comparaciones claras y un proceso de pago ágil.",
-      "tags": ["E-commerce", "Móvil", "Diseño de interfaz"]
+      "url": "https://expedikids.com",
+      "images": ["projects/expedikids-1", "projects/expedikids-2", "projects/expedikids-3"],
+      "description": "Espacio educativo pensado para docentes y familias que reúne módulos descargables, materiales de acompañamiento lector y registro de participantes en un recorrido simple, rápido y amigable.",
+      "tags": ["EdTech", "UX / UI", "Descargables", "Desarrollo web"]
     }
   ],
   "services": [

@@ -91,7 +91,7 @@ dialog.addEventListener('click', (e) => {
   if (card) study(Number(card.dataset.case))
 })
 
-function detail(title, subtitle, description, labels = '') {
+function detail(title, subtitle, description, labels = '', url = '') {
   show(
     '<small>' +
       subtitle +
@@ -101,15 +101,24 @@ function detail(title, subtitle, description, labels = '') {
       description +
       '</p>' +
       (labels ? tags(labels) : '') +
-      '<button class="call">' +
+      '<div class="modal-actions"><button class="call">' +
       call +
-      '</button>',
+      '</button>' +
+      (url
+        ? '<a class="more" href="' +
+          url +
+          '" target="_blank" rel="noopener noreferrer">' +
+          tr('Visit website', 'Visitar sitio web') +
+          arrow +
+          '</a>'
+        : '') +
+      '</div>',
   )
 }
 
 function study(id) {
-  const { title, category, images, description, tags: itemTags } = projects[id]
-  detail(title, category, description, itemTags.join('|'))
+  const { title, category, images, description, tags: itemTags, url } = projects[id]
+  detail(title, category, description, itemTags.join('|'), url)
   $('#detail').insertAdjacentHTML(
     'beforeend',
     '<img src="' +

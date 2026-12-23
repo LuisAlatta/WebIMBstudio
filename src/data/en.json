@@ -1,52 +1,40 @@
 {
   "projects": [
     {
-      "title": "Webix Agency",
-      "category": "Digital agency for medical",
+      "title": "IMB Institute",
+      "category": "Executive education platform",
       "year": "2025",
-      "images": [8, 5, 3],
-      "description": "A digital agency helping clinics attract patients. We organised the services around the needs of practice owners and built a direct path from the first visit to a consultation.",
-      "tags": ["Brand identity", "UX research", "Web design"]
+      "url": "https://imbinstitute.edu.pe",
+      "images": ["projects/imb-institute-1", "projects/imb-institute-2", "projects/imb-institute-3"],
+      "description": "Educational platform built to present executive programs, scholarships, and institutional partnerships with clear desktop and mobile navigation, a filterable catalog, and a direct application flow.",
+      "tags": ["UX / UI", "Web development", "Program catalog", "Mobile"]
     },
     {
-      "title": "Foliota",
-      "category": "Invoicing SaaS & mobile app",
+      "title": "Marca Peruana",
+      "category": "Cultural and social platform",
       "year": "2026",
-      "images": [1, 0, 9],
-      "description": "A visual identity and a set of flexible components bring the website, mobile experience and invoicing workspace together.",
-      "tags": ["Branding", "UX / UI", "Mobile"]
+      "url": "https://www.marcaperuana.com",
+      "images": ["projects/marcaperuana-1", "projects/marcaperuana-2", "projects/marcaperuana-3"],
+      "description": "Institutional website uniting social projects, news, volunteer sign-ups, and fair registrations in one place, backed by a lightweight admin panel for quick content updates.",
+      "tags": ["Web design", "Admin panel", "CMS", "Responsive"]
     },
     {
-      "title": "GiveBlood",
-      "category": "Blood donation app concept",
+      "title": "TituLab",
+      "category": "Academic advising website",
       "year": "2025",
-      "images": [8, 5, 7],
-      "description": "From finding a nearby donation centre to tracking donations, each step keeps the next action clear and effortless.",
-      "tags": ["Healthcare", "Mobile", "UX research"]
+      "url": "https://www.titulab.com",
+      "images": ["projects/titulab-1", "projects/titulab-2", "projects/titulab-3"],
+      "description": "Student-focused platform featuring a clear view of the advising team, services mapped by research stage, a methodology blog, and direct WhatsApp contact to speed up inquiries.",
+      "tags": ["Digital identity", "UX / UI", "Blog", "SEO"]
     },
     {
-      "title": "Lumio AI",
-      "category": "AI frontend development SaaS",
-      "year": "2024",
-      "images": [6, 0, 11],
-      "description": "A single workspace for teams using AI. A guided introduction and compact conversation history make it easy to get started and return to earlier work.",
-      "tags": ["SaaS", "Product design", "Development"]
-    },
-    {
-      "title": "Voyra",
-      "category": "Travel companion",
+      "title": "ExpediKids",
+      "category": "Early education platform",
       "year": "2025",
-      "images": [2, 1, 4],
-      "description": "A travel app that brings flights, stays and activities together. Search by destination, compare options and save the next trip.",
-      "tags": ["Mobile", "Prototype", "UI design"]
-    },
-    {
-      "title": "Vero",
-      "category": "Sportswear store",
-      "year": "2024",
-      "images": [1, 6, 2],
-      "description": "An exploration of mobile shopping, with product filters, quick comparisons and a streamlined checkout.",
-      "tags": ["E-commerce", "Mobile", "UI design"]
+      "url": "https://expedikids.com",
+      "images": ["projects/expedikids-1", "projects/expedikids-2", "projects/expedikids-3"],
+      "description": "Educational platform designed for educators and families, combining downloadable learning modules, reading-support materials, and participant registration in a simple, welcoming flow.",
+      "tags": ["EdTech", "UX / UI", "Downloads", "Web development"]
     }
   ],
   "services": [

@@ -1266,10 +1266,10 @@ h1 {
   line-height: 1.25;
 }
 #about {
-  scroll-margin-top: -12vw;
+  scroll-margin-top: -2vw;
   position: relative;
   height: auto;
-  min-height: 62vw;
+  min-height: 52vw;
   padding: 20vw 8% 3vw;
 }
 #about:before {
@@ -1441,7 +1441,7 @@ h1 {
 #hanger {
   position: absolute;
   left: 72%;
-  top: 20vw;
+  top: 6.5vw;
   width: 0;
   height: 0;
   z-index: 4;
@@ -2831,6 +2831,12 @@ dialog .close {
   gap: 12px;
   text-align: left;
 }
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
 #detail .grid button {
   text-align: left;
 }
@@ -3178,10 +3184,10 @@ dialog .close {
     font-size: 7.1vw;
   }
   #about {
-    scroll-margin-top: -22vw;
+    scroll-margin-top: -4vw;
     height: auto;
     min-height: 0;
-    padding: 112vw 5% 6vw;
+    padding: 86vw 5% 6vw;
   }
   #about:before {
     height: 38vw;
@@ -3202,7 +3208,7 @@ dialog .close {
     gap: 6px;
   }
   #hanger {
-    top: 33.3vw;
+    top: 8vw;
     transform-origin: 0 0;
     scale: 1.55;
   }
