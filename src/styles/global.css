@@ -523,6 +523,12 @@ nav .current {
   text-align: center;
   padding-top: max(10.2vw, 15.7svh);
 }
+#home > h1,
+#home > p,
+#home > .actions {
+  position: relative;
+  z-index: 2;
+}
 h1 {
   font-size: min(7.48vw, 11.7svh);
   line-height: 1.02;
@@ -564,9 +570,11 @@ h1 {
 }
 #hero-lens-stage {
   position: relative;
+  z-index: 1;
   width: 100%;
-  height: clamp(220px, 23vw, 355px);
-  margin: min(2.6vw, 4svh) 0 min(2.1vw, 3.2svh);
+  height: clamp(320px, 39vw, 880px);
+  margin: calc(min(2.6vw, 4svh) - clamp(50px, 8vw, 220px)) 0
+    calc(min(2.1vw, 3.2svh) - clamp(50px, 8vw, 220px));
   overflow: hidden;
 }
 #hero-lens-canvas {
@@ -2769,8 +2777,8 @@ dialog .close {
     font-size: 10.6vw;
   }
   #hero-lens-stage {
-    height: clamp(200px, 46vw, 300px);
-    margin: 4svh 0 3svh;
+    height: clamp(290px, 86vw, 620px);
+    margin: -7vw 0 -7vw;
   }
   .hero-lens-fallback {
     gap: 10px;
