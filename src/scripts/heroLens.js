@@ -45,10 +45,12 @@ uniform sampler2D uScene;
 uniform vec2 uViewport;
 uniform vec2 uPadding;
 uniform float uLensStrength;
+uniform float uLensScale;
 varying vec2 vUv;
 
 const float ROT_RAD = 1.13446401;
 const float REF_ASPECT = 1.40077821;
+const vec3 BG_COLOR = vec3(0.9764706, 0.9764706, 0.9764706);
 
 vec2 toPaddedUv(vec2 uv) {
   return (uv * uViewport + uPadding) / (uViewport + 2.0 * uPadding);
@@ -56,7 +58,7 @@ vec2 toPaddedUv(vec2 uv) {
 
 void main() {
   float aspect = uViewport.x / max(uViewport.y, 1.0);
-  vec2 p = vUv - 0.5;
+  vec2 p = (vUv - 0.5) * uLensScale;
   vec2 pa = vec2(p.x * aspect, p.y);
 
   // Clockwise 65-degree rotation of elliptical lens coordinates
@@ -69,26 +71,37 @@ void main() {
   vec2 normP = rot / halfSize;
   float dist = length(normP);
 
-  // Elliptical lens influence fades smoothly at 0.93..1.0; middle stays crisp
-  float lensBoundary = 1.0 - smoothstep(0.93, 1.0, dist);
-  float rim = smoothstep(0.578, 1.0, dist);
+  // Smooth elliptical outer dissolve so curling ribbons melt cleanly into the background
+  float outerFade = 1.0 - smoothstep(0.83, 1.0, dist);
+  if (outerFade <= 0.001) {
+    gl_FragColor = vec4(BG_COLOR, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
+
+  // Rim grows smoothly outside the 3 crisp center cards
+  float rim = smoothstep(0.54, 0.96, dist);
+  float blurAmt = pow(smoothstep(0.55, 1.0, dist), 1.35) * uLensStrength;
 
   vec2 radDir = length(pa) > 0.0001 ? normalize(pa) : vec2(1.0, 0.0);
   vec2 tanDir = vec2(-radDir.y, radDir.x);
   float az = atan(rot.y, rot.x);
 
-  float wave = 0.55 * sin(2.0 * az) + 0.25 * sin(az);
-  float cappedR = min(dist, 0.7825);
-  vec2 disp = tanDir * wave * rim * 0.6 * cappedR * uLensStrength * lensBoundary;
+  // Deep symmetrical S-fold wave (curls down on left, up on right)
+  float wave = 0.72 * sin(2.0 * az) + 0.12 * sin(az);
+  float cappedR = min(dist, 0.85);
+  vec2 disp = tanDir * wave * rim * 0.70 * cappedR * uLensStrength;
   vec2 uvOffset = vec2(disp.x / aspect, disp.y);
 
-  // 12 spectral taps with Gaussian RGB weights centered at 0, 0.5, 1 (width 0.38)
-  float dispMask = smoothstep(0.55, 1.0, dist) * uLensStrength * lensBoundary;
-  vec2 specSpan = uvOffset * (11.0 * 0.004) * dispMask;
+  // Pronounced optical blur + RGB chromatic dispersion along refractive glass rims
+  vec2 radUv = vec2(radDir.x / aspect, radDir.y);
+  vec2 specSpan = uvOffset * (0.28 + 0.42 * blurAmt) + radUv * (0.036 * blurAmt);
+  vec2 perpUv = vec2(-radDir.y / aspect, radDir.x) * (0.014 * blurAmt);
 
-  if (length(uvOffset) < 0.00005 && dispMask < 0.001) {
+  if (length(uvOffset) < 0.00005 && blurAmt < 0.001) {
     vec4 base = texture2D(uScene, toPaddedUv(vUv));
-    gl_FragColor = vec4(base.rgb, 1.0);
+    gl_FragColor = vec4(mix(BG_COLOR, base.rgb, outerFade), 1.0);
   } else {
     float rAcc = 0.0;
     float gAcc = 0.0;
@@ -97,14 +110,17 @@ void main() {
     float gW = 0.0;
     float bW = 0.0;
 
-    for (int i = 0; i < 12; i++) {
-      float t = float(i) / 11.0;
-      vec2 sampleUv = toPaddedUv(vUv + uvOffset + specSpan * (t - 0.5));
+    for (int i = 0; i < 16; i++) {
+      float t = float(i) / 15.0;
+      float sOff = t - 0.5;
+      // Gentle cross-axis jitter across taps creates creamy optical glass blur
+      float jitter = (mod(float(i), 2.0) - 0.5) * 2.0 * (0.35 + 0.65 * abs(sOff));
+      vec2 sampleUv = toPaddedUv(vUv + uvOffset + specSpan * sOff + perpUv * jitter);
       vec4 tap = texture2D(uScene, clamp(sampleUv, 0.0, 1.0));
 
-      float wr = exp(-pow((t - 0.0) / 0.38, 2.0));
-      float wg = exp(-pow((t - 0.5) / 0.38, 2.0));
-      float wb = exp(-pow((t - 1.0) / 0.38, 2.0));
+      float wr = exp(-pow((t - 0.08) / 0.36, 2.0));
+      float wg = exp(-pow((t - 0.50) / 0.36, 2.0));
+      float wb = exp(-pow((t - 0.92) / 0.36, 2.0));
 
       rAcc += tap.r * wr;
       gAcc += tap.g * wg;
@@ -115,7 +131,10 @@ void main() {
     }
 
     vec3 rgb = vec3(rAcc / max(rW, 0.0001), gAcc / max(gW, 0.0001), bAcc / max(bW, 0.0001));
-    gl_FragColor = vec4(rgb, 1.0);
+    // Soft luminous glass diffusion at the outer curling edge
+    float edgeSoft = smoothstep(0.0, 0.32, outerFade);
+    vec3 finalRgb = mix(BG_COLOR, rgb, edgeSoft);
+    gl_FragColor = vec4(finalRgb, 1.0);
   }
 
   #include <tonemapping_fragment>
@@ -124,7 +143,7 @@ void main() {
 `
 
 const CARD_ASPECT = 1.509
-const PAD_RATIO = 0.44
+const PAD_RATIO = 0.52
 const MAX_RT_PIXELS = 4_800_000
 
 export function initHeroLens() {
@@ -231,6 +250,7 @@ export function initHeroLens() {
       uViewport: { value: new THREE.Vector2(1, 1) },
       uPadding: { value: new THREE.Vector2(0, 0) },
       uLensStrength: { value: reduced ? 1 : 0 },
+      uLensScale: { value: 1.24 },
     },
   })
   const postQuad = new THREE.Mesh(postGeo, postMat)
@@ -282,7 +302,7 @@ export function initHeroLens() {
     const isPhone = window.innerWidth <= 760
     gap = isPhone ? 10 : 14
     cardW = isPhone ? vw * 0.64 : Math.min(vw * 0.205, 470)
-    cardH = Math.min(cardW / CARD_ASPECT, vh * (isPhone ? 0.5 : 0.76))
+    cardH = Math.min(cardW / CARD_ASPECT, vh * (isPhone ? 0.44 : 0.76))
     cardW = cardH * CARD_ASPECT
     step = cardW + gap
     loopSpan = step * count
@@ -313,6 +333,7 @@ export function initHeroLens() {
 
     postMat.uniforms.uViewport.value.set(vw, vh)
     postMat.uniforms.uPadding.value.set(padX, padY)
+    postMat.uniforms.uLensScale.value = isPhone ? 1.12 : 1.24
     needsRender = true
   }
 

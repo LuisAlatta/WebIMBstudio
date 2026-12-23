@@ -572,9 +572,9 @@ h1 {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(320px, 39vw, 880px);
-  margin: calc(min(2.6vw, 4svh) - clamp(50px, 8vw, 220px)) 0
-    calc(min(2.1vw, 3.2svh) - clamp(50px, 8vw, 220px));
+  height: clamp(340px, 42vw, 980px);
+  margin: calc(min(2.6vw, 4svh) - clamp(56px, 9.5vw, 250px)) 0
+    calc(min(2.1vw, 3.2svh) - clamp(56px, 9.5vw, 250px));
   overflow: hidden;
 }
 #hero-lens-canvas {
@@ -2953,8 +2953,8 @@ dialog .close {
     font-size: 10.6vw;
   }
   #hero-lens-stage {
-    height: clamp(290px, 86vw, 620px);
-    margin: -7vw 0 -7vw;
+    height: clamp(310px, 92vw, 660px);
+    margin: -9vw 0 -9vw;
   }
   .hero-lens-fallback {
     gap: 10px;
