@@ -63,7 +63,13 @@ const pictures = [
   </div>
 </section>
 <div class="brands wrap">
-  <small>{tr("Brands we’ve built for", "Marcas con las que trabajamos")}</small>
+  <small>
+    {lang === 'es' ? (
+      <>Marcas con las que<br />trabajamos</>
+    ) : (
+      <>Brands we’ve<br />built for</>
+    )}
+  </small>
   <div class="rail">
     {[0, 1].map((i) => (
       <div class="logos" aria-hidden={i === 1}>
