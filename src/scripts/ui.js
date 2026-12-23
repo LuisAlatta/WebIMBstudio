@@ -141,7 +141,7 @@ const photo = (id) => '/assets/' + id + '.webp'
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>'
 const extArrow = '<svg class="ext-arrow" aria-hidden="true"><use href="#arrow-up-right"/></svg>'
 
-const call = '<span>' + tr('Book a free call', 'Agenda una llamada') + '</span><b>' + arrow + '</b>'
+const call = '<span>' + tr('Book a free call', 'Agenda una llamada') + '</span>'
 const tags = (list) =>
   '<div class="tags">' +
   list
@@ -381,9 +381,7 @@ function contact(booking) {
       '<textarea rows="4" name="brief" required maxlength="1200"></textarea></label>' +
       '<button class="call"><span>' +
       tr('Open email', 'Abrir correo') +
-      '</span><b>' +
-      arrow +
-      '</b></button></form>',
+      '</span></button></form>',
   )
   $('#inquiry').onsubmit = (e) => {
     e.preventDefault()

@@ -439,7 +439,6 @@ nav a.current {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   color: #ffffff;
   font-weight: 500;
   line-height: 1;
@@ -454,7 +453,6 @@ nav a.current {
   transform: scale(0.98);
 }
 .call span,
-.call b,
 .circle {
   height: 3.35em;
   display: inline-flex;
@@ -467,51 +465,27 @@ nav a.current {
     transform 0.38s var(--ease),
     box-shadow 0.32s var(--ease);
 }
-.call span,
-.call b {
-  box-shadow: 0 6px 20px rgba(26, 86, 255, 0.28);
-}
 .call span {
   padding: 0 1.55em;
   line-height: 1;
+  box-shadow: 0 6px 20px rgba(26, 86, 255, 0.28);
 }
-.call b,
 .circle {
   aspect-ratio: 1;
 }
-.call b {
-  font-size: inherit;
-}
-.call svg {
-  width: 1.32em;
-  height: 1.32em;
-}
 .book .call {
-  gap: 5px;
   height: 100%;
   box-shadow: none;
 }
-.book .call span,
-.book .call b {
-  height: calc(var(--bar) - 12px);
-  box-shadow: 0 0 18px rgba(26, 86, 255, 0.32);
-}
 .book .call span {
+  height: calc(var(--bar) - 12px);
   padding: 0 clamp(16px, 1.35vw, 22px);
   line-height: 1;
+  box-shadow: 0 0 18px rgba(26, 86, 255, 0.32);
 }
-.book .call svg {
-  width: 17px;
-  height: 17px;
-  stroke-width: 1.85;
-}
-.call:hover span,
-.call:hover b {
+.call:hover span {
   background: #0f3fe0;
   box-shadow: 0 8px 26px rgba(26, 86, 255, 0.38);
-}
-.call:hover b {
-  transform: translateX(0.26em) rotate(-42deg);
 }
 .more {
   gap: 0.48em;
@@ -3129,11 +3103,8 @@ dialog .close:hover {
   .open .menu i:last-child {
     transform: translateY(-3.25px) rotate(-45deg);
   }
-  .book .call span,
-  .book .call b {
-    height: 36px;
-  }
   .book .call span {
+    height: 36px;
     padding: 0 11px;
   }
   #home {
@@ -3680,9 +3651,6 @@ dialog .close:hover {
   .chat-anchor {
     right: 6px;
     bottom: 10px;
-  }
-  .book .call b {
-    display: none;
   }
   .book .call {
     font-size: 11px;
