@@ -13,7 +13,12 @@ const tr = translate(lang)
 <div class="brand-lockup wrap reveal">
   <div class="lockup-word" aria-label={brand.upper}>
     <span>{brand.short}</span>
-    <span class="lockup-coin" aria-hidden="true"><img src={brand.logo} alt="" /></span>
+    <span class="lockup-coin-stage" aria-hidden="true">
+      <span class="lockup-coin">
+        <span class="coin-face coin-front"><img src={brand.logo} alt="" /></span>
+        <span class="coin-face coin-back"><img src={brand.logo} alt="" /></span>
+      </span>
+    </span>
     <span>Studio</span>
   </div>
   <div class="lockup-meta">

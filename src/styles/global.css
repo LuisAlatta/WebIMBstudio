@@ -2101,10 +2101,13 @@ blockquote:after {
   text-decoration: underline;
 }
 .question {
+  --faq-pad: 6px;
+  --faq-r-out: 24px;
+  --faq-r-in: 18px;
   background: #ecece9;
   border: 1px solid #e1e2de;
-  border-radius: 1.85vw;
-  padding: 0.48vw;
+  border-radius: var(--faq-r-out);
+  padding: var(--faq-pad);
   margin-bottom: 1.2vw;
   box-shadow: 0 0.4vw 1.4vw rgba(16, 18, 16, 0.04);
 }
@@ -2112,7 +2115,7 @@ blockquote:after {
   position: relative;
   background:
     radial-gradient(circle at 18% 0%, #2a2c29 0%, #191a18 58%, #151614 100%);
-  border-radius: 1.42vw;
+  border-radius: var(--faq-r-in);
   overflow: hidden;
   padding-top: 0.72vw;
   transition: padding-top 0.45s var(--ease);
@@ -2221,7 +2224,7 @@ blockquote:after {
 }
 .answer-sheet {
   background: white;
-  border-radius: 1.1vw 1.1vw 0 0;
+  border-radius: 14px 14px 0 0;
   border: 1.6px solid transparent;
   transition: border-color 0.4s;
 }
@@ -2270,40 +2273,76 @@ blockquote:after {
   grid-template-rows: 1fr;
 }
 .brand-lockup {
-  margin: 1.4vw auto 2.8vw;
+  margin: 1.8vw auto 3vw;
 }
 .lockup-word {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  column-gap: clamp(18px, 3vw, 48px);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(44px, 11.4vw, 200px);
+  font-size: clamp(40px, 10.6vw, 186px);
   line-height: 0.95;
   letter-spacing: -0.052em;
   color: var(--ink);
 }
-.lockup-coin {
-  width: clamp(44px, 9.2vw, 152px);
+.lockup-word > span:first-child {
+  justify-self: end;
+}
+.lockup-word > span:last-child {
+  justify-self: start;
+}
+.lockup-coin-stage {
+  width: clamp(50px, 9.2vw, 152px);
   aspect-ratio: 1;
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 1vw 2.2vw rgba(0, 88, 64, 0.28));
+}
+.lockup-coin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-style: preserve-3d;
+  animation: coin-spin-rtl 5.2s linear infinite;
+}
+.coin-face {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 26%, #4cb31a 0%, #005840 58%, #00291e 100%);
   display: grid;
   place-items: center;
   padding: clamp(8px, 1.3vw, 22px);
-  box-shadow:
-    0 1vw 2.4vw #00584038,
-    inset 0 0 0 1.5px #e7ff2588;
-  animation: coin-float 4s ease-in-out infinite alternate;
+  box-shadow: inset 0 0 0 1.5px #e7ff2588;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.lockup-coin img {
+.coin-front {
+  transform: translateZ(2px);
+}
+.coin-back {
+  transform: rotateY(180deg) translateZ(2px);
+}
+.coin-face img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-@keyframes coin-float {
+@keyframes coin-spin-rtl {
+  from {
+    transform: rotateY(0deg);
+  }
   to {
-    transform: translateY(-0.35vw) scale(1.03);
+    transform: rotateY(-360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lockup-coin {
+    animation: none;
   }
 }
 .lockup-meta {
@@ -3269,12 +3308,12 @@ dialog .close {
     margin-top: 16px;
   }
   .question {
-    border-radius: 20px;
-    padding: 5px;
+    --faq-pad: 5px;
+    --faq-r-out: 20px;
+    --faq-r-in: 15px;
     margin-bottom: 14px;
   }
   .q-pocket {
-    border-radius: 16px;
     padding-top: 10px;
   }
   .question:has([aria-expanded='true']) .q-pocket {
