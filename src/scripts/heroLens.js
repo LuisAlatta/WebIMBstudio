@@ -50,7 +50,8 @@ varying vec2 vUv;
 
 const float ROT_RAD = 1.13446401;
 const float REF_ASPECT = 1.40077821;
-const vec3 BG_COLOR = vec3(0.9764706, 0.9764706, 0.9764706);
+// Linear equivalent of #f9f9f9 so <colorspace_fragment> encodes to exact #f9f9f9
+const vec3 BG_COLOR = vec3(0.9473065, 0.9473065, 0.9473065);
 
 vec2 toPaddedUv(vec2 uv) {
   return (uv * uViewport + uPadding) / (uViewport + 2.0 * uPadding);
@@ -72,7 +73,7 @@ void main() {
   float dist = length(normP);
 
   // Smooth elliptical outer dissolve so curling ribbons melt cleanly into the background
-  float outerFade = 1.0 - smoothstep(0.83, 1.0, dist);
+  float outerFade = 1.0 - smoothstep(0.82, 0.99, dist);
   if (outerFade <= 0.001) {
     gl_FragColor = vec4(BG_COLOR, 1.0);
     #include <tonemapping_fragment>
@@ -81,8 +82,8 @@ void main() {
   }
 
   // Rim grows smoothly outside the 3 crisp center cards
-  float rim = smoothstep(0.54, 0.96, dist);
-  float blurAmt = pow(smoothstep(0.55, 1.0, dist), 1.35) * uLensStrength;
+  float rim = smoothstep(0.55, 0.96, dist);
+  float blurAmt = pow(smoothstep(0.56, 1.0, dist), 1.35) * uLensStrength;
 
   vec2 radDir = length(pa) > 0.0001 ? normalize(pa) : vec2(1.0, 0.0);
   vec2 tanDir = vec2(-radDir.y, radDir.x);
@@ -91,13 +92,13 @@ void main() {
   // Deep symmetrical S-fold wave (curls down on left, up on right)
   float wave = 0.72 * sin(2.0 * az) + 0.12 * sin(az);
   float cappedR = min(dist, 0.85);
-  vec2 disp = tanDir * wave * rim * 0.70 * cappedR * uLensStrength;
+  vec2 disp = tanDir * wave * rim * 0.68 * cappedR * uLensStrength;
   vec2 uvOffset = vec2(disp.x / aspect, disp.y);
 
-  // Pronounced optical blur + RGB chromatic dispersion along refractive glass rims
+  // Silky 24-tap optical blur + RGB chromatic dispersion along refractive glass rims
   vec2 radUv = vec2(radDir.x / aspect, radDir.y);
-  vec2 specSpan = uvOffset * (0.28 + 0.42 * blurAmt) + radUv * (0.036 * blurAmt);
-  vec2 perpUv = vec2(-radDir.y / aspect, radDir.x) * (0.014 * blurAmt);
+  vec2 specSpan = uvOffset * (0.14 + 0.22 * blurAmt) + radUv * (0.024 * blurAmt);
+  vec2 perpUv = vec2(-radDir.y / aspect, radDir.x) * (0.009 * blurAmt);
 
   if (length(uvOffset) < 0.00005 && blurAmt < 0.001) {
     vec4 base = texture2D(uScene, toPaddedUv(vUv));
@@ -110,17 +111,16 @@ void main() {
     float gW = 0.0;
     float bW = 0.0;
 
-    for (int i = 0; i < 16; i++) {
-      float t = float(i) / 15.0;
+    for (int i = 0; i < 24; i++) {
+      float t = float(i) / 23.0;
       float sOff = t - 0.5;
-      // Gentle cross-axis jitter across taps creates creamy optical glass blur
-      float jitter = (mod(float(i), 2.0) - 0.5) * 2.0 * (0.35 + 0.65 * abs(sOff));
+      float jitter = sin(float(i) * 2.39996) * (0.25 + 0.75 * abs(sOff));
       vec2 sampleUv = toPaddedUv(vUv + uvOffset + specSpan * sOff + perpUv * jitter);
       vec4 tap = texture2D(uScene, clamp(sampleUv, 0.0, 1.0));
 
-      float wr = exp(-pow((t - 0.08) / 0.36, 2.0));
+      float wr = exp(-pow((t - 0.10) / 0.36, 2.0));
       float wg = exp(-pow((t - 0.50) / 0.36, 2.0));
-      float wb = exp(-pow((t - 0.92) / 0.36, 2.0));
+      float wb = exp(-pow((t - 0.90) / 0.36, 2.0));
 
       rAcc += tap.r * wr;
       gAcc += tap.g * wg;
@@ -131,8 +131,7 @@ void main() {
     }
 
     vec3 rgb = vec3(rAcc / max(rW, 0.0001), gAcc / max(gW, 0.0001), bAcc / max(bW, 0.0001));
-    // Soft luminous glass diffusion at the outer curling edge
-    float edgeSoft = smoothstep(0.0, 0.32, outerFade);
+    float edgeSoft = smoothstep(0.0, 0.42, outerFade);
     vec3 finalRgb = mix(BG_COLOR, rgb, edgeSoft);
     gl_FragColor = vec4(finalRgb, 1.0);
   }
@@ -250,7 +249,7 @@ export function initHeroLens() {
       uViewport: { value: new THREE.Vector2(1, 1) },
       uPadding: { value: new THREE.Vector2(0, 0) },
       uLensStrength: { value: reduced ? 1 : 0 },
-      uLensScale: { value: 1.24 },
+      uLensScale: { value: 1.08 },
     },
   })
   const postQuad = new THREE.Mesh(postGeo, postMat)
@@ -333,7 +332,7 @@ export function initHeroLens() {
 
     postMat.uniforms.uViewport.value.set(vw, vh)
     postMat.uniforms.uPadding.value.set(padX, padY)
-    postMat.uniforms.uLensScale.value = isPhone ? 1.12 : 1.24
+    postMat.uniforms.uLensScale.value = isPhone ? 1.04 : 1.08
     needsRender = true
   }
 
