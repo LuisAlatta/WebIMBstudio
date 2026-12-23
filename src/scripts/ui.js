@@ -157,7 +157,7 @@ $('#bio').onclick = () =>
 all('.service').forEach((row) => {
   const title = row.querySelector('strong').textContent
   const sub = row.querySelector('em').textContent
-  const description = row.children[2].firstChild.textContent
+  const description = row.querySelector('.service-desc').firstChild.textContent
   const labels = Array.from(row.querySelectorAll('.tags span'), (s) => s.textContent).join('|')
   row.onclick = () => detail(title, sub, description, labels)
   row.onpointermove = (e) => {

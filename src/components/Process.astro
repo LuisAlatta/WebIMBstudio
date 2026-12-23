@@ -1,5 +1,5 @@
 ---
-import { type Language, translate, content, number } from '../data/site'
+import { type Language, translate, content } from '../data/site'
 import Arrow from './Arrow.astro'
 import { icons } from '../data/icons'
 
@@ -35,9 +35,8 @@ const { stages } = content[lang]
             <a class="more" href="#steps">{tr("See how we work", "Conoce nuestro proceso")}<Arrow /></a>
           </div>
           <div class="strata-process-steps" aria-hidden="true">
-            {stages.map(({ title, description }, i) => (
+            {stages.map(({ title, description }) => (
               <div class="strata-mini-step">
-                <b>{number(i)}</b>
                 <div>
                   <strong>{title}</strong>
                   <span>{description}</span>
@@ -85,7 +84,6 @@ const { stages } = content[lang]
           >
             <svg viewBox="0 0 100 100" aria-hidden="true" set:html={icons[i]} />
             <div>
-              <b>{number(i)}</b>
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
