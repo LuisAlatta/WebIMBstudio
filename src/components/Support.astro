@@ -73,9 +73,9 @@ const doubled = [...tasks, ...tasks]
           <svg class="funnel-svg" viewBox="0 0 420 215" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="funnelGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#eceee9" />
-                <stop offset="65%" stop-color="#e7eae5" />
-                <stop offset="100%" stop-color="#dde2da" />
+                <stop offset="0%" stop-color="#edf1f7" />
+                <stop offset="65%" stop-color="#e5ecf5" />
+                <stop offset="100%" stop-color="#dae4f2" />
               </linearGradient>
             </defs>
             <path
@@ -85,12 +85,12 @@ const doubled = [...tasks, ...tasks]
           </svg>
           <div class="funnel-avatars" aria-hidden="true">
             {[
-              { id: 'avatar-c', top: '16%', left: '25%', bg: '#f4f2c6', delay: '0s' },
-              { id: 'avatar-a', top: '8%', left: '38%', bg: '#dff1e7', delay: '-0.8s' },
-              { id: 'avatar-b', top: '20%', left: '50%', bg: '#e3ece9', delay: '-1.6s' },
-              { id: 'avatar-c', top: '9%', left: '62%', bg: '#e8f59d', delay: '-2.2s' },
-              { id: 'avatar-a', top: '18%', left: '74%', bg: '#e8eae5', delay: '-0.4s' },
-              { id: 'avatar-b', top: '38%', left: '46%', bg: '#dbece4', delay: '-1.2s' },
+              { id: 'avatar-c', top: '16%', left: '25%', bg: '#dceeff', delay: '0s' },
+              { id: 'avatar-a', top: '8%', left: '38%', bg: '#e6f2ff', delay: '-0.8s' },
+              { id: 'avatar-b', top: '20%', left: '50%', bg: '#d6e6ff', delay: '-1.6s' },
+              { id: 'avatar-c', top: '9%', left: '62%', bg: '#cce4ff', delay: '-2.2s' },
+              { id: 'avatar-a', top: '18%', left: '74%', bg: '#e8effa', delay: '-0.4s' },
+              { id: 'avatar-b', top: '38%', left: '46%', bg: '#d8ebff', delay: '-1.2s' },
             ].map((a) => (
               <span class="funnel-av" style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--delay:${a.delay}`}>
                 <img src={photo(a.id)} alt="" loading="eager" decoding="async" />
