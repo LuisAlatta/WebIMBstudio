@@ -66,9 +66,6 @@ export function initStrata() {
 
   const stage = runway.querySelector('.strata-stage')
   const paper = runway.querySelector('.strata-paper')
-  const bgImg = runway.querySelector('.strata-bg')
-  const pauseBtn = runway.querySelector('[data-strata-pause]')
-  const replayBtn = runway.querySelector('[data-strata-replay]')
   if (!stage || !paper) return null
 
   const supportsClipPath =
@@ -126,7 +123,6 @@ export function initStrata() {
   // Lifecycle gates
   let ready = false
   let inView = false
-  let userPaused = false
   let modalBlocked = false
   let disposed = false
   let rafId = 0
@@ -565,7 +561,7 @@ export function initStrata() {
   }
 
   function shouldRunLoop() {
-    return ready && !disposed && inView && !document.hidden && !modalBlocked && !userPaused && !isReduced
+    return ready && !disposed && inView && !document.hidden && !modalBlocked && !isReduced
   }
 
   function startLoop() {
@@ -598,7 +594,7 @@ export function initStrata() {
   // Event handlers
   const onScroll = () => {
     if (disposed || !ready) return
-    if (userPaused || modalBlocked) return
+    if (modalBlocked) return
     const sy = window.scrollY
     if (sy === lastScrollCheck && !needsForceRender) return
     lastScrollCheck = sy
@@ -630,7 +626,7 @@ export function initStrata() {
   }
 
   const onPointerMove = (e) => {
-    if (disposed || !ready || isReduced || userPaused || modalBlocked) return
+    if (disposed || !ready || isReduced || modalBlocked) return
     // Ignore touch ripples so vertical touch scrolling stays completely native
     if (e.pointerType !== 'mouse') return
     if (progress <= 0.002 || progress >= 0.998) {
@@ -687,56 +683,11 @@ export function initStrata() {
       stopLoop()
       drops.length = 0
       renderFrame(performance.now(), 0.016)
-    } else if (!userPaused) {
-      needsForceRender = true
-      renderFrame(performance.now(), 0.016)
-      startLoop()
-    }
-  }
-
-  const onPauseClick = () => {
-    userPaused = !userPaused
-    if (pauseBtn) {
-      pauseBtn.setAttribute('aria-pressed', String(userPaused))
-      const label = pauseBtn.querySelector('[data-pause-label]')
-      if (label) {
-        label.textContent = userPaused
-          ? pauseBtn.dataset.resumeLabel || 'Resume'
-          : pauseBtn.dataset.pauseLabel || 'Pause'
-      }
-      pauseBtn.classList.toggle('is-paused', userPaused)
-    }
-    if (userPaused) {
-      stopLoop()
     } else {
       needsForceRender = true
       renderFrame(performance.now(), 0.016)
       startLoop()
     }
-  }
-
-  const onReplayClick = () => {
-    if (userPaused) {
-      userPaused = false
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', 'false')
-        const label = pauseBtn.querySelector('[data-pause-label]')
-        if (label) label.textContent = pauseBtn.dataset.pauseLabel || 'Pause'
-        pauseBtn.classList.remove('is-paused')
-      }
-    }
-    drops.length = 0
-    velocity = 0
-    lifePhase = 0
-    prevProgress = 0
-    progress = 0
-    lastAppliedState = ''
-    applyExactSolid()
-
-    const top = runway.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top, behavior: isReduced ? 'auto' : 'smooth' })
-    needsForceRender = true
-    startLoop()
   }
 
   // Modal observer (dialog[open] pauses STRATA loop per modalblocked contract)
@@ -758,14 +709,14 @@ export function initStrata() {
     const rect = stage.getBoundingClientRect()
     if (rect.width < 2 || rect.height < 2) return
     allocateGrid(rect.width, rect.height)
-    if (ready && !userPaused) renderFrame(performance.now(), 0.016)
+    if (ready) renderFrame(performance.now(), 0.016)
   })
   ro.observe(stage)
 
   const io = new IntersectionObserver(
     ([entry]) => {
       inView = entry.isIntersecting
-      if (inView && ready && !userPaused) {
+      if (inView && ready) {
         needsForceRender = true
         renderFrame(performance.now(), 0.016)
         startLoop()
@@ -783,18 +734,11 @@ export function initStrata() {
   document.addEventListener('visibilitychange', onVisibilityChange)
   if (reduceMql.addEventListener) reduceMql.addEventListener('change', onReduceChange)
   else if (reduceMql.addListener) reduceMql.addListener(onReduceChange)
-  pauseBtn?.addEventListener('click', onPauseClick)
-  replayBtn?.addEventListener('click', onReplayClick)
 
   async function boot() {
-    const waits = []
-    if (bgImg && typeof bgImg.decode === 'function') {
-      waits.push(bgImg.decode().catch(() => {}))
-    }
     if (document.fonts?.ready) {
-      waits.push(document.fonts.ready.catch(() => {}))
+      await document.fonts.ready.catch(() => {})
     }
-    await Promise.all(waits)
     if (disposed) return
 
     const rect = stage.getBoundingClientRect()
@@ -821,8 +765,6 @@ export function initStrata() {
     document.removeEventListener('visibilitychange', onVisibilityChange)
     if (reduceMql.removeEventListener) reduceMql.removeEventListener('change', onReduceChange)
     else if (reduceMql.removeListener) reduceMql.removeListener(onReduceChange)
-    pauseBtn?.removeEventListener('click', onPauseClick)
-    replayBtn?.removeEventListener('click', onReplayClick)
     drops.length = 0
   }
 
