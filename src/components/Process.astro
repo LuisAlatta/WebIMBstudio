@@ -10,6 +10,87 @@ const { lang } = Astro.props
 const tr = translate(lang)
 const { stages } = content[lang]
 ---
+<div
+  class="strata-runway"
+  id="strata-runway"
+  data-strata-state="solid"
+  aria-label={tr("Transition to process section", "Transición a la sección de proceso")}
+>
+  <div class="strata-stage">
+    <div class="strata-art">
+      <div class="strata-under">
+        <img
+          class="strata-bg"
+          src="/assets/strata-bg.webp"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="strata-scrim" aria-hidden="true"></div>
+        <div class="strata-under-copy">
+          <small>{tr("Process", "Proceso")}</small>
+          <h2>
+            {tr("From idea to launch,", "De la idea al lanzamiento,")}
+            <br />
+            {tr("step by step.", "paso a paso.")}
+          </h2>
+          <p>
+            {tr(
+              "One team from the first call to launch day. Clear steps, no surprises.",
+              "Un equipo desde la primera llamada hasta el lanzamiento. Pasos claros y sin sorpresas.",
+            )}
+          </p>
+        </div>
+      </div>
+
+      <div class="strata-paper" aria-hidden="false">
+        <div class="strata-paper-copy">
+          <small>{tr("Our Method", "Nuestro método")}</small>
+          <h2>
+            {tr("Strategy turns", "La estrategia toma")}
+            <br />
+            {tr("into real product.", "forma de producto.")}
+          </h2>
+          <p>
+            {tr(
+              "Scroll to uncover how we design, engineer and launch every digital product.",
+              "Desplaza para descubrir cómo diseñamos, desarrollamos y lanzamos cada producto digital.",
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="strata-controls" role="group" aria-label={tr("Transition controls", "Controles de transición")}>
+      <button
+        type="button"
+        class="strata-btn"
+        data-strata-pause
+        data-pause-label={tr("Pause", "Pausar")}
+        data-resume-label={tr("Resume", "Reanudar")}
+        aria-pressed="false"
+      >
+        <svg class="strata-ico-pause" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+        <svg class="strata-ico-play" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="7,5 19,12 7,19" />
+        </svg>
+        <span data-pause-label>{tr("Pause", "Pausar")}</span>
+      </button>
+      <button type="button" class="strata-btn" data-strata-replay>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7" />
+          <path d="M4 4v4.7h4.7" />
+        </svg>
+        <span>{tr("Replay", "Repetir")}</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <section id="process">
   <div class="intro reveal">
     <small>{tr("Process", "Proceso")}</small>

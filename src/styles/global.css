@@ -1021,6 +1021,185 @@ footer small:before,
 .build .tags {
   font-size: 1.14vw;
 }
+.strata-runway {
+  position: relative;
+  height: 250svh;
+  background: #005840;
+  isolation: isolate;
+}
+.strata-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+.strata-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.strata-under,
+.strata-paper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 96px);
+}
+.strata-under {
+  background: #00231a;
+  color: #ffffff;
+}
+.strata-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  transform: scale(1.01);
+}
+.strata-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 26, 19, 0.34) 0%,
+    rgba(0, 44, 32, 0.48) 54%,
+    rgba(0, 88, 64, 0.88) 88%,
+    #005840 100%
+  );
+}
+.strata-under-copy,
+.strata-paper-copy {
+  position: relative;
+  z-index: 2;
+  max-width: min(780px, 86vw);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 22px);
+}
+.strata-under-copy small,
+.strata-paper-copy small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  font: 500 clamp(11px, 0.92vw, 14px) / 1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.strata-under-copy small {
+  color: var(--lime);
+}
+.strata-under-copy small:before,
+.strata-paper-copy small:before {
+  content: '';
+  width: 1.8em;
+  height: 1px;
+  background: currentColor;
+}
+.strata-paper-copy small {
+  color: var(--green);
+}
+.strata-under-copy h2,
+.strata-paper-copy h2 {
+  margin: 0;
+  font-size: clamp(32px, 5.2vw, 76px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+.strata-under-copy p,
+.strata-paper-copy p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.5;
+}
+.strata-under-copy p {
+  color: #dcebe5;
+}
+.strata-paper {
+  background: var(--paper);
+  color: var(--ink);
+  z-index: 3;
+  will-change: clip-path;
+}
+.strata-paper-copy p {
+  color: var(--gray);
+}
+.strata-controls {
+  position: absolute;
+  left: clamp(16px, 3.2vw, 44px);
+  bottom: clamp(18px, 2.8vw, 36px);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.strata-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 22, 20, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f4f6f4;
+  font: 500 13px / 1 var(--font-sans);
+  letter-spacing: -0.01em;
+  transition:
+    background 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    transform 0.22s var(--ease),
+    color 0.22s var(--ease);
+}
+.strata-btn:hover {
+  background: rgba(20, 22, 20, 0.94);
+  border-color: rgba(231, 255, 37, 0.45);
+  color: #ffffff;
+}
+.strata-btn:active {
+  transform: scale(0.97);
+}
+.strata-btn:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.strata-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  stroke-width: 2;
+}
+.strata-btn .strata-ico-pause,
+.strata-btn .strata-ico-play {
+  fill: currentColor;
+  stroke: none;
+}
+.strata-btn .strata-ico-play {
+  display: none;
+}
+.strata-btn.is-paused {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.strata-btn.is-paused .strata-ico-pause {
+  display: none;
+}
+.strata-btn.is-paused .strata-ico-play {
+  display: block;
+}
 #process {
   background: linear-gradient(180deg, #005840 0%, #003b2c 42%, #00231a 100%);
   height: 122vw;
@@ -2900,6 +3079,16 @@ dialog .close {
     display: grid;
     gap: 16px;
     padding-top: 24px;
+  }
+  .strata-controls {
+    left: 14px;
+    bottom: 16px;
+    gap: 6px;
+  }
+  .strata-btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
   }
   #process {
     height: 270vw;
