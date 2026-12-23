@@ -3,9 +3,52 @@ import { $, all, clamp, reduced, tr } from './helpers.js'
 setTimeout(() => $('.loader')?.remove(), reduced ? 0 : 2200)
 
 const menu = $('.menu')
+const navTrack = $('.nav-track')
+const navIndicator = $('.nav-indicator')
+const links = all('nav a')
+const sections = links.map((a) => $(a.hash))
+let selected = -1
+let navLockUntil = 0
+let navLockTimer
+
+function positionIndicator(index, animate = true) {
+  if (!navTrack || !navIndicator) return
+  const active = links[index]
+  if (!active) return
+  const trackRect = navTrack.getBoundingClientRect()
+  const linkRect = active.getBoundingClientRect()
+  if (!trackRect.width || !linkRect.width) return
+  const x = linkRect.left - trackRect.left - navTrack.clientLeft
+  const y = linkRect.top - trackRect.top - navTrack.clientTop
+  navIndicator.classList.toggle('is-animating', animate && !reduced)
+  if (!animate) void navIndicator.offsetWidth
+  navIndicator.style.width = `${linkRect.width}px`
+  navIndicator.style.height = `${linkRect.height}px`
+  navIndicator.style.transform = `translate3d(${x}px, ${y}px, 0)`
+  navIndicator.classList.add('is-ready')
+}
+
+function setActiveNav(index, animate = true) {
+  const changed = index !== selected
+  selected = index
+  links.forEach((link, i) => {
+    const active = i === index
+    link.classList.toggle('current', active)
+    if (active) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
+  })
+  positionIndicator(index, animate && changed)
+}
+
+function releaseNavLock() {
+  navLockUntil = 0
+  clearTimeout(navLockTimer)
+}
+
 function showMenu(open) {
   menu.setAttribute('aria-expanded', open)
   $('header').classList.toggle('open', open)
+  if (open) requestAnimationFrame(() => positionIndicator(Math.max(0, selected), false))
 }
 menu.onclick = () => showMenu(!$('header').classList.contains('open'))
 $('#language').onclick = () => {
@@ -13,26 +56,58 @@ $('#language').onclick = () => {
   $('#language').setAttribute('aria-expanded', !$('#choices').hidden)
 }
 
-const links = all('nav a')
-const sections = links.map((a) => $(a.hash))
-let selected = -1
-function updateNavigation() {
+function updateNavigation(animate = true) {
+  if (Date.now() < navLockUntil) return
   const y = Math.min(innerHeight * 0.33, 260)
   const index = Math.max(
     0,
     sections.findLastIndex((s) => s.getBoundingClientRect().top <= y),
   )
   if (index === selected) return
-  selected = index
-  links.forEach((link, i) => {
-    link.classList.toggle('current', i === index)
-    if (i === index) link.setAttribute('aria-current', 'location')
-    else link.removeAttribute('aria-current')
-  })
+  setActiveNav(index, animate)
 }
-addEventListener('scroll', updateNavigation, { passive: true })
-addEventListener('resize', updateNavigation)
-updateNavigation()
+
+function lockAndSelectNav(index) {
+  if (!reduced) {
+    navLockUntil = Date.now() + 1400
+    clearTimeout(navLockTimer)
+    navLockTimer = setTimeout(() => {
+      releaseNavLock()
+      updateNavigation(true)
+    }, 1450)
+  }
+  setActiveNav(index, true)
+}
+
+links.forEach((link, index) => {
+  link.addEventListener('click', () => lockAndSelectNav(index))
+})
+$('.brand')?.addEventListener('click', () => lockAndSelectNav(0))
+
+addEventListener('scrollend', () => {
+  if (navLockUntil) {
+    releaseNavLock()
+    updateNavigation(true)
+  }
+})
+addEventListener('wheel', releaseNavLock, { passive: true })
+addEventListener('touchstart', releaseNavLock, { passive: true })
+addEventListener('keydown', (e) => {
+  if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
+    releaseNavLock()
+  }
+})
+addEventListener('scroll', () => updateNavigation(true), { passive: true })
+addEventListener('resize', () => {
+  updateNavigation(false)
+  positionIndicator(Math.max(0, selected), false)
+})
+if (navTrack) {
+  new ResizeObserver(() => positionIndicator(Math.max(0, selected), false)).observe(navTrack)
+}
+document.fonts?.ready?.then(() => positionIndicator(Math.max(0, selected), false))
+updateNavigation(false)
+requestAnimationFrame(() => positionIndicator(Math.max(0, selected), false))
 
 all('#choices a').forEach((link) => {
   link.addEventListener('click', () => {

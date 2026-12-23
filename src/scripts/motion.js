@@ -172,7 +172,6 @@ if (!reduced)
   })
 
 const panels = [$('#reviews'), $('#contact')]
-const scrollBar = $('#scroll-bar')
 let lastTime = performance.now(),
   lastScroll = scrollY,
   refresh = true
@@ -190,10 +189,6 @@ function animate(t) {
   if (delta || refresh) {
     refresh = false
     route()
-    if (scrollBar) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight)
-      scrollBar.style.transform = 'scaleX(' + clamp(scrollY / maxScroll) + ')'
-    }
     $('header').classList.toggle('hide', $('footer').getBoundingClientRect().top < innerHeight * 0.53)
     if (!reduced) {
       panels.forEach((panel) => {
