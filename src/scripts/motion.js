@@ -60,7 +60,7 @@ const stepNodes = all('.step')
 // Progress follows the vertical position of the route, ending cleanly at the badge hanger ring.
 const milestones = [[0, 0]]
 let last = 0
-for (const [x, y] of [...stages, [490, 1271], [720, 1416]]) {
+for (const [x, y] of [...stages, [468, 1244], [720, 1281]]) {
   let distance = Infinity,
     best = 0
   for (let l = last; l <= length; l += 5) {
@@ -74,7 +74,7 @@ for (const [x, y] of [...stages, [490, 1271], [720, 1416]]) {
   last = best
   milestones.push([y, best])
 }
-milestones.at(-1)[0] = 1420
+milestones.at(-1)[0] = 1281
 milestones.at(-1)[1] = length
 path.style.strokeDasharray = length
 
