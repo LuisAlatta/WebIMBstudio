@@ -1,6 +1,5 @@
 ---
 import { type Language, translate, content, photo, brand } from '../data/site'
-import Arrow from './Arrow.astro'
 
 interface Props {
   lang: Language
@@ -8,6 +7,7 @@ interface Props {
 const { lang } = Astro.props
 const tr = translate(lang)
 const { tasks } = content[lang]
+const doubled = [...tasks, ...tasks]
 ---
 <section id="support" class="wrap">
   <h2>
@@ -20,23 +20,37 @@ const { tasks } = content[lang]
     )}
   </h2>
   <div class="cards">
-    <article class="reveal">
+    <article class="card-care reveal">
       <div class="care-art">
-        <div id="tasks" aria-hidden="true">
-          {[...tasks, ...tasks].map((task) => (
-            <div class="task-row">
-              <span class="task-check">
-                <svg aria-hidden="true"><use href="#check" /></svg>
-              </span>
-              <span>{task}</span>
-            </div>
-          ))}
+        <div class="tasks-half tasks-pending" aria-hidden="true">
+          <div class="tasks-stream">
+            {doubled.map((task) => (
+              <div class="task-row is-pending">
+                <span class="task-ico pending">
+                  <svg aria-hidden="true"><use href="#clock" /></svg>
+                </span>
+                <span>{task.pending}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="tasks-half tasks-done" aria-hidden="true">
+          <div class="tasks-stream">
+            {doubled.map((task) => (
+              <div class="task-row is-done">
+                <span class="task-ico done">
+                  <svg aria-hidden="true"><use href="#check" /></svg>
+                </span>
+                <span>{task.done}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <div class="belt">
           <img src={brand.logoWide} alt={brand.upper} />
         </div>
       </div>
-      <small>{brand.name} Care</small>
+      <small>{brand.upper} CARE</small>
       <h3>{tr("We don’t disappear", "Seguimos contigo")}<br />{tr("after launch.", "tras el lanzamiento.")}</h3>
       <p>
         {tr(
@@ -52,39 +66,62 @@ const { tasks } = content[lang]
         <span>{tr("Support", "Soporte")}</span>
       </div>
     </article>
-    <article class="reveal">
-      <div class="leads">
-        <div class="funnel">
-          {['avatar-c', 'avatar-a', 'avatar-b', 'avatar-c', 'avatar-a', 'avatar-b'].map((id, i) => (
-            <img
-              src={photo(id)}
-              alt=""
-              loading="lazy"
-              style={{
-                '--top': [10, 6, 23, 7, 12, 38][i] + '%',
-                '--left': [22, 34, 45, 57, 69, 49][i] + '%',
-                '--delay': -i * 0.5 + 's',
-              }}
+
+    <article class="card-marketing reveal">
+      <div class="card-inner">
+        <div class="leads">
+          <svg class="funnel-svg" viewBox="0 0 420 215" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="funnelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eceee9" />
+                <stop offset="65%" stop-color="#e7eae5" />
+                <stop offset="100%" stop-color="#dde2da" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#funnelGrad)"
+              d="M28 0 H392 C390 66 340 105 278 144 C250 162 238 184 234 215 H186 C182 184 170 162 142 144 C80 105 30 66 28 0 Z"
             />
-          ))}
+          </svg>
+          <div class="funnel-avatars" aria-hidden="true">
+            {[
+              { id: 'avatar-c', top: '16%', left: '25%', bg: '#f4f2c6', delay: '0s' },
+              { id: 'avatar-a', top: '8%', left: '38%', bg: '#dff1e7', delay: '-0.8s' },
+              { id: 'avatar-b', top: '20%', left: '50%', bg: '#e3ece9', delay: '-1.6s' },
+              { id: 'avatar-c', top: '9%', left: '62%', bg: '#e8f59d', delay: '-2.2s' },
+              { id: 'avatar-a', top: '18%', left: '74%', bg: '#e8eae5', delay: '-0.4s' },
+              { id: 'avatar-b', top: '38%', left: '46%', bg: '#dbece4', delay: '-1.2s' },
+            ].map((a) => (
+              <span class="funnel-av" style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--delay:${a.delay}`}>
+                <img src={photo(a.id)} alt="" loading="lazy" />
+              </span>
+            ))}
+            <i class="spark s1"></i>
+            <i class="spark s2"></i>
+            <i class="spark s3"></i>
+          </div>
+          <div class="ball"><img src={brand.logo} alt="" /></div>
+          <div class="lead-stream" aria-hidden="true">
+            {[0, 1, 2].map((idx) => (
+              <span class="lead-pill" style={`--ld:${-idx * 1.4}s`}>
+                <span class="lead-badge"><svg class="lead-ico"><use href="#user-plus" /></svg></span>
+                {tr("New lead", "Nuevo contacto")}
+              </span>
+            ))}
+          </div>
         </div>
-        <div class="ball"><img src={brand.logo} alt="" /></div>
-        <span class="lead-pill">
-          <svg class="lead-ico" aria-hidden="true"><use href="#user-plus" /></svg>
-          {tr("New lead", "Nuevo contacto")}
-        </span>
+        <div class="tags">
+          <span>{tr("Optional · Custom", "Opcional · A medida")}</span>
+        </div>
+        <h3>{tr("Marketing Strategy", "Estrategia de marketing")}</h3>
+        <p>
+          {tr(
+            "A strategy built for your product, goals and budget. No templates.",
+            "Una estrategia pensada para tu producto, tus objetivos y tu presupuesto. Sin plantillas.",
+          )}
+        </p>
+        <button class="booking marketing-note">{tr("Ask about it during your call.", "Consúltalo en tu llamada.")}</button>
       </div>
-      <div class="tags">
-        <span>{tr("Optional · Custom", "Opcional · A medida")}</span>
-      </div>
-      <h3>{tr("Marketing Strategy", "Estrategia de marketing")}</h3>
-      <p>
-        {tr(
-          "A strategy built for your product, goals and budget. No templates.",
-          "Una estrategia pensada para tu producto, tus objetivos y tu presupuesto. Sin plantillas.",
-        )}
-      </p>
-      <button class="more booking">{tr("Ask about it during your call", "Consúltalo en tu llamada")}<Arrow /></button>
     </article>
   </div>
 </section>

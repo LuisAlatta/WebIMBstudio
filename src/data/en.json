@@ -183,11 +183,10 @@
     }
   ],
   "tasks": [
-    "Hosting · Live",
-    "Updates · Installed",
-    "Security · Protected",
-    "Backup · Completed",
-    "Performance · Optimized",
-    "Support · Answered"
+    { "pending": "Hosting · Setting up", "done": "Hosting · Live" },
+    { "pending": "Updates · Pending", "done": "Updates · Installed" },
+    { "pending": "Security scan · Running", "done": "Security · Protected" },
+    { "pending": "Backup · Scheduled", "done": "Backup · Completed" },
+    { "pending": "Support request · New", "done": "Support · Answered" }
   ]
 }

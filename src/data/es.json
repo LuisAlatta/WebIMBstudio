@@ -183,11 +183,10 @@
     }
   ],
   "tasks": [
-    "Hosting · Activo",
-    "Actualizaciones · Listas",
-    "Seguridad · Protegido",
-    "Respaldo · Completo",
-    "Rendimiento · Óptimo",
-    "Soporte · Respondido"
+    { "pending": "Hosting · Configurando", "done": "Hosting · Activo" },
+    { "pending": "Actualizaciones · Pendientes", "done": "Actualizaciones · Listas" },
+    { "pending": "Escaneo de seguridad · En curso", "done": "Seguridad · Protegido" },
+    { "pending": "Respaldo · Programado", "done": "Respaldo · Completo" },
+    { "pending": "Solicitud de soporte · Nueva", "done": "Soporte · Respondido" }
   ]
 }
