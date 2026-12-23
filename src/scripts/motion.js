@@ -53,7 +53,7 @@ const reel3d = initReel3D()
 const reel = reel3d || carousel('#reel', false)
 const stages = all('.step').map((el) => [Number(el.dataset.x), Number(el.dataset.y)])
 const path = $('.route path'),
-  tip = $('.route circle'),
+  tip = $('.route .route-tip'),
   length = path.getTotalLength()
 const stepNodes = all('.step')
 
@@ -80,7 +80,7 @@ path.style.strokeDasharray = length
 
 function route() {
   const rect = $('.journey').getBoundingClientRect()
-  const y = reduced ? 1600 : clamp(((0.65 * innerHeight - rect.top) / rect.height) * 1440, 0, 1600)
+  const y = reduced ? 1600 : clamp(((0.72 * innerHeight - rect.top) / rect.height) * 1440, 0, 1600)
   let index = milestones.findIndex(([height]) => height >= y)
   index = Math.max(1, index)
   const [start, a] = milestones[index - 1],
