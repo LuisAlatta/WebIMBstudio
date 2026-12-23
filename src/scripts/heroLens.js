@@ -275,10 +275,9 @@ export function initHeroLens() {
   let velocity = 0
   let speedScale = 1
   let dragging = false
-  let hovered = false
-  let focused = false
+  let paused = false
   let prevClientX = 0
-  let lastInteraction = performance.now()
+  let movedDist = 0
   let snapPending = false
   let lastDragRelease = 0
 
@@ -342,7 +341,6 @@ export function initHeroLens() {
   }
 
   function markInteraction() {
-    lastInteraction = performance.now()
     needsRender = true
   }
 
@@ -363,24 +361,13 @@ export function initHeroLens() {
   }
 
   // Input handlers
-  const onPointerEnter = (e) => {
-    if (e.pointerType === 'mouse') hovered = true
-  }
-  const onPointerLeave = () => {
-    hovered = false
-  }
-  const onFocus = () => {
-    focused = true
-  }
-  const onBlur = () => {
-    focused = false
-  }
   const onPointerDown = (e) => {
     if (e.button !== 0) return
     dragging = true
     snapPending = false
     velocity = 0
     prevClientX = e.clientX
+    movedDist = 0
     canvas.setPointerCapture(e.pointerId)
     stage.classList.add('dragging')
     markInteraction()
@@ -390,6 +377,7 @@ export function initHeroLens() {
     if (!dragging) return
     const dx = prevClientX - e.clientX
     prevClientX = e.clientX
+    movedDist += Math.abs(dx)
     targetX += dx
     if (reduced) currentX = targetX
     velocity = dx
@@ -402,12 +390,18 @@ export function initHeroLens() {
     if (canvas.hasPointerCapture?.(e.pointerId)) {
       canvas.releasePointerCapture(e.pointerId)
     }
-    if (!reduced) {
-      snapPending = true
-      lastDragRelease = performance.now()
-    } else {
+    // Click (without drag) toggles pause/resume; drag retains inertia and keeps circulating
+    if (e.type === 'pointerup' && movedDist < 6) {
+      paused = !paused
+      stage.classList.toggle('paused', paused)
+      velocity = 0
+      snapPending = false
+    } else if (reduced) {
       snapToNearest()
       currentX = targetX
+    } else if (paused) {
+      snapPending = true
+      lastDragRelease = performance.now()
     }
     markInteraction()
   }
@@ -440,6 +434,15 @@ export function initHeroLens() {
     } else if (e.key === 'Home') {
       e.preventDefault()
       targetX = 0
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault()
+      paused = !paused
+      stage.classList.toggle('paused', paused)
+      velocity = 0
+      snapPending = false
+      markInteraction()
+      startLoop()
+      return
     } else {
       return
     }
@@ -462,10 +465,6 @@ export function initHeroLens() {
     }
   }
 
-  canvas.addEventListener('pointerenter', onPointerEnter)
-  canvas.addEventListener('pointerleave', onPointerLeave)
-  canvas.addEventListener('focus', onFocus)
-  canvas.addEventListener('blur', onBlur)
   canvas.addEventListener('pointerdown', onPointerDown)
   canvas.addEventListener('pointermove', onPointerMove)
   canvas.addEventListener('pointerup', onPointerEnd)
@@ -500,7 +499,7 @@ export function initHeroLens() {
       const lensT = clamp((tIntro - 0.35) / 0.7, 0, 1)
       postMat.uniforms.uLensStrength.value = 1 - Math.pow(1 - lensT, 3)
 
-      // Drag release inertia & 120ms snap to nearest card
+      // Drag release inertia & continuous drift (only stops when paused by click)
       if (!dragging) {
         if (Math.abs(velocity) > 0.05) {
           targetX += velocity * frames
@@ -508,12 +507,11 @@ export function initHeroLens() {
         } else {
           velocity = 0
         }
-        if (snapPending && now - lastDragRelease >= 120 && Math.abs(velocity) < 1.8) {
+        if (paused && snapPending && now - lastDragRelease >= 120 && Math.abs(velocity) < 1.8) {
           snapToNearest()
         }
-        // Gentle idle drift after 1.8s idle (0.48px per 60Hz frame)
-        if (!hovered && !focused && !snapPending && now - lastInteraction >= 1800) {
-          targetX += 0.48 * frames
+        if (!paused) {
+          targetX += 1.15 * frames
         }
       }
 
@@ -596,10 +594,6 @@ export function initHeroLens() {
     stopLoop()
     ro.disconnect()
     io.disconnect()
-    canvas.removeEventListener('pointerenter', onPointerEnter)
-    canvas.removeEventListener('pointerleave', onPointerLeave)
-    canvas.removeEventListener('focus', onFocus)
-    canvas.removeEventListener('blur', onBlur)
     canvas.removeEventListener('pointerdown', onPointerDown)
     canvas.removeEventListener('pointermove', onPointerMove)
     canvas.removeEventListener('pointerup', onPointerEnd)
