@@ -1112,7 +1112,7 @@ h1 {
   display: grid;
   justify-items: center;
   align-content: start;
-  padding: clamp(92px, 12.5svh, 155px) clamp(28px, 6vw, 96px) clamp(28px, 6vw, 96px);
+  padding: clamp(76px, 10.5svh, 132px) clamp(24px, 5vw, 84px) clamp(28px, 6vw, 96px);
   background: var(--paper);
   color: var(--ink);
   z-index: 3;
@@ -1122,33 +1122,33 @@ h1 {
 .strata-paper-copy {
   position: relative;
   z-index: 2;
-  max-width: min(780px, 86vw);
+  max-width: min(1120px, 92vw);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 1.4vw, 22px);
+  gap: clamp(18px, 1.7vw, 28px);
 }
 #process .strata-paper-copy small {
   display: inline-flex;
   align-items: center;
   gap: 0.65em;
-  font: 500 clamp(11px, 0.92vw, 14px) / 1 var(--font-mono);
+  font: 500 clamp(13px, 1.15vw, 18px) / 1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--green);
 }
 .strata-paper-copy h2 {
   margin: 0;
-  font-size: clamp(32px, 5.2vw, 76px);
+  font-size: clamp(38px, 6.6vw, 102px);
   line-height: 1.03;
   letter-spacing: -0.045em;
 }
 .strata-paper-copy p {
   margin: 0;
-  max-width: 44ch;
-  font-size: clamp(15px, 1.25vw, 19px);
-  line-height: 1.5;
+  max-width: 46ch;
+  font-size: clamp(18px, 1.6vw, 25px);
+  line-height: 1.48;
   color: var(--gray);
 }
 #process {
