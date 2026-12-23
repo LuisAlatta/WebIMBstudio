@@ -562,6 +562,65 @@ h1 {
 .gallery:active button {
   cursor: grabbing;
 }
+#hero-lens-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 23vw, 355px);
+  margin: min(2.6vw, 4svh) 0 min(2.1vw, 3.2svh);
+  overflow: hidden;
+}
+#hero-lens-canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+#hero-lens-canvas:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+#hero-lens-stage.dragging #hero-lens-canvas {
+  cursor: grabbing;
+}
+#hero-lens-stage.webgl #hero-lens-canvas {
+  display: block;
+}
+.hero-lens-fallback {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  overflow-x: auto;
+  padding-inline: 24px;
+  scrollbar-width: none;
+}
+.hero-lens-fallback::-webkit-scrollbar {
+  display: none;
+}
+.hero-lens-fallback figure {
+  margin: 0;
+  flex: none;
+  width: min(20.5vw, 470px);
+  aspect-ratio: 1.509;
+  overflow: hidden;
+}
+.hero-lens-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#hero-lens-stage.webgl .hero-lens-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 #showcase {
   height: min(22vw, 33svh);
   margin: min(3.1vw, 4.6svh) 0 min(2.3vw, 3.55svh);
@@ -2676,6 +2735,16 @@ dialog .close {
   }
   html[lang='es'] h1 {
     font-size: 10.6vw;
+  }
+  #hero-lens-stage {
+    height: clamp(200px, 46vw, 300px);
+    margin: 4svh 0 3svh;
+  }
+  .hero-lens-fallback {
+    gap: 10px;
+  }
+  .hero-lens-fallback figure {
+    width: 64vw;
   }
   #showcase {
     height: clamp(205px, 34svh, 72vw);

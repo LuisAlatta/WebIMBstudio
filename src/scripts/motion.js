@@ -1,5 +1,6 @@
 import { $, all, clamp, reduced, tr, mobile } from './helpers.js'
 import { carousel } from './carousel.js'
+import { initHeroLens } from './heroLens.js'
 import { initReel3D } from './reel3d.js'
 
 function typewriter(selector, words, delay) {
@@ -45,8 +46,7 @@ typewriter(
   1650,
 )
 
-const started = performance.now()
-const hero = carousel('#showcase', true)
+initHeroLens()
 const reel3d = initReel3D()
 const reel = reel3d || carousel('#reel', false)
 const stages = all('.step').map((el) => [Number(el.dataset.x), Number(el.dataset.y)])
@@ -183,7 +183,6 @@ function animate(t) {
   const delta = scrollY - lastScroll
   lastTime = t
   lastScroll = scrollY
-  hero(dt, delta, t - started)
   reel(dt, delta, t)
   pendulum(dt, delta)
   if (delta || refresh) {

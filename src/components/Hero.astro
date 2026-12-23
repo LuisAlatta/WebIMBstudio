@@ -1,21 +1,45 @@
 ---
-import { type Language, translate } from '../data/site'
+import { type Language, translate, content, photo } from '../data/site'
 import CallButton from './CallButton.astro'
 import Arrow from './Arrow.astro'
-import Gallery from './Gallery.astro'
 
 interface Props {
   lang: Language
 }
 const { lang } = Astro.props
 const tr = translate(lang)
+const { projects } = content[lang]
+const pictures = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
+const projectByPhoto = [3, 1, 5, 0, 4, 0, 3, 2, 0, 1, 0, 3]
 ---
 <section id="home">
   <h1>
     {tr("From Idea", "De la idea")}<br />
     {tr("to", "al")} <span class="typed" id="hero-word">{tr("Launch.", "lanzamiento.")}</span>
   </h1>
-  <Gallery id="showcase" {lang} />
+  <div id="hero-lens-stage">
+    <canvas
+      id="hero-lens-canvas"
+      tabindex="0"
+      role="region"
+      aria-label={tr("Project showcase. Use arrow keys, drag, or scroll to explore.", "Galería de proyectos. Usa las flechas, arrastra o desplaza para explorar.")}
+    ></canvas>
+    <div class="hero-lens-fallback" aria-label={tr("Project showcase", "Galería de proyectos")}>
+      {pictures.map((picture, i) => (
+        <figure>
+          <img
+            src={photo(picture)}
+            alt={projects[projectByPhoto[picture]].title}
+            draggable="false"
+            width="358"
+            height="358"
+            loading={i < 6 ? 'eager' : 'lazy'}
+            fetchpriority={i === 3 ? 'high' : 'auto'}
+          />
+        </figure>
+      ))}
+    </div>
+  </div>
   <p>
     {tr(
       "We design and build websites, apps, SaaS and dashboards, from",
