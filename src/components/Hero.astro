@@ -1,5 +1,5 @@
 ---
-import { type Language, translate, content, photo } from '../data/site'
+import { type Language, translate, photo } from '../data/site'
 import CallButton from './CallButton.astro'
 import Arrow from './Arrow.astro'
 
@@ -8,9 +8,16 @@ interface Props {
 }
 const { lang } = Astro.props
 const tr = translate(lang)
-const { projects } = content[lang]
-const pictures = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11]
-const projectByPhoto = [3, 1, 5, 0, 4, 0, 3, 2, 0, 1, 0, 3]
+const pictures = [
+  { id: 'ai-workspace', alt: tr('AI development workspace concept', 'Concepto de plataforma de desarrollo con IA') },
+  { id: 'finance-dashboard', alt: tr('Invoicing SaaS concept', 'Concepto SaaS de facturación') },
+  { id: 'medical-web', alt: tr('Medical clinic website concept', 'Concepto web para clínica médica') },
+  { id: 'travel-app', alt: tr('Travel planning app concept', 'Concepto de aplicación de viajes') },
+  { id: 'commerce-web', alt: tr('Sportswear e-commerce concept', 'Concepto de tienda deportiva') },
+  { id: 'health-app', alt: tr('Health and donation app concept', 'Concepto de aplicación de salud y donación') },
+  { id: 'brand-website', alt: tr('Creative studio website concept', 'Concepto web para estudio creativo') },
+  { id: 'analytics-dashboard', alt: tr('Analytics platform concept', 'Concepto de plataforma de analítica') },
+]
 ---
 <section id="home">
   <h1>
@@ -22,17 +29,17 @@ const projectByPhoto = [3, 1, 5, 0, 4, 0, 3, 2, 0, 1, 0, 3]
       id="hero-lens-canvas"
       tabindex="0"
       role="region"
-      aria-label={tr("Project showcase. Use arrow keys, drag, or scroll to explore.", "Galería de proyectos. Usa las flechas, arrastra o desplaza para explorar.")}
+      aria-label={tr("Design concept gallery. Click to pause or resume. Use arrow keys, drag, or scroll to explore.", "Galería de conceptos de diseño. Haz clic para pausar o reanudar. Usa las flechas, arrastra o desplaza para explorar.")}
     ></canvas>
-    <div class="hero-lens-fallback" aria-label={tr("Project showcase", "Galería de proyectos")}>
+    <div class="hero-lens-fallback" aria-label={tr("Design concept gallery", "Galería de conceptos de diseño")}>
       {pictures.map((picture, i) => (
         <figure>
           <img
-            src={photo(picture)}
-            alt={projects[projectByPhoto[picture]].title}
+            src={photo(`hero/${picture.id}`)}
+            alt={picture.alt}
             draggable="false"
-            width="358"
-            height="358"
+            width="1500"
+            height="1000"
             loading={i < 6 ? 'eager' : 'lazy'}
             fetchpriority={i === 3 ? 'high' : 'auto'}
           />
