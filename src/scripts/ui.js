@@ -166,26 +166,93 @@ all('.service').forEach((row) => {
   }
 })
 
-all('.author').forEach((a, i) => {
-  a.onclick = () => {
-    const { quote, credit, case: project } = a.dataset
+const authorBtns = all('.author')
+const reviewsEl = $('#reviews')
+const reviewBar = $('#review-bar')
+let activeReview = 0
+let reviewTimer
+let reviewPaused = false
+const REVIEW_MS = 6500
+
+function restartReviewBar() {
+  if (!reviewBar || reduced) return
+  reviewBar.style.animation = 'none'
+  void reviewBar.offsetWidth
+  reviewBar.style.animation = `review-fill ${REVIEW_MS}ms linear forwards`
+  reviewBar.style.animationPlayState = reviewPaused ? 'paused' : 'running'
+}
+
+function selectReview(i, animate = true) {
+  const target = authorBtns[i]
+  if (!target) return
+  const changed = i !== activeReview
+  activeReview = i
+  const { quote, credit, case: project } = target.dataset
+  authorBtns.forEach((button, index) => {
+    const isAct = index === i
+    button.classList.toggle('active', isAct)
+    button.setAttribute('aria-pressed', String(isAct))
+    button.setAttribute('aria-selected', String(isAct))
+  })
+  $('#project').dataset.project = project
+
+  const swap = () => {
     $('blockquote').textContent = quote
     $('#credit').textContent = credit
-    $('#project').dataset.project = project
-    all('.author').forEach((button, index) => {
-      button.classList.toggle('active', index === i)
-      button.setAttribute('aria-pressed', index === i)
-    })
-    if (!reduced)
-      $('.quote').animate(
+  }
+
+  if (!reduced && animate && changed) {
+    const q = $('.quote')
+    const out = q.animate(
+      [
+        { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+        { opacity: 0, transform: 'translateY(-8px)', filter: 'blur(6px)' },
+      ],
+      { duration: 220, easing: 'cubic-bezier(0.4, 0, 1, 1)' },
+    )
+    out.onfinish = () => {
+      swap()
+      q.animate(
         [
-          { opacity: 0, transform: 'translateY(10px)' },
-          { opacity: 1, transform: 'none' },
+          { opacity: 0, transform: 'translateY(12px)', filter: 'blur(6px)' },
+          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
         ],
-        { duration: 440 },
+        { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
       )
+    }
+  } else {
+    swap()
+  }
+  restartReviewBar()
+}
+
+function scheduleReview() {
+  clearInterval(reviewTimer)
+  if (reduced || authorBtns.length < 2) return
+  reviewTimer = setInterval(() => {
+    if (!reviewPaused) selectReview((activeReview + 1) % authorBtns.length, true)
+  }, REVIEW_MS)
+}
+
+authorBtns.forEach((a, i) => {
+  a.onclick = () => {
+    selectReview(i, true)
+    scheduleReview()
   }
 })
+
+if (reviewsEl && !reduced) {
+  reviewsEl.addEventListener('pointerenter', () => {
+    reviewPaused = true
+    if (reviewBar) reviewBar.style.animationPlayState = 'paused'
+  })
+  reviewsEl.addEventListener('pointerleave', () => {
+    reviewPaused = false
+    if (reviewBar) reviewBar.style.animationPlayState = 'running'
+  })
+  restartReviewBar()
+  scheduleReview()
+}
 
 $('.trust').onclick = () => $('#reviews').scrollIntoView()
 

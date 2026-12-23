@@ -1272,64 +1272,119 @@ footer small:before,
   background-size: 5.6vw 5.6vw;
 }
 #reviews {
-  min-height: 44vw;
-  padding: 5vw 3vw;
+  width: min(72vw, 1060px);
+  margin-inline: auto;
+  min-height: clamp(360px, 31vw, 470px);
+  padding: clamp(36px, 3.6vw, 54px) clamp(28px, 4.4vw, 68px);
+  border-radius: clamp(24px, 2.3vw, 36px);
+  box-shadow: 0 22px 55px rgba(12, 16, 13, 0.16);
+}
+#reviews:after {
+  content: '';
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 1;
+  top: -22%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 255, 37, 0.08) 0%, rgba(0, 88, 64, 0.09) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+  animation: review-glow 8s ease-in-out infinite alternate;
+}
+@keyframes review-glow {
+  from {
+    transform: translateX(-54%) scale(0.95);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(-46%) scale(1.08);
+    opacity: 1;
+  }
 }
 .quote {
-  margin: 4vw 0 2.6vw;
+  margin: clamp(22px, 2.3vw, 34px) 0 clamp(18px, 1.9vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 blockquote {
-  font-size: 2.79vw;
-  line-height: 1.14;
-  letter-spacing: -0.042em;
-  width: 60vw;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.05vw, 31px);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+  width: min(50vw, 720px);
+  max-width: 100%;
   text-wrap: balance;
   position: relative;
 }
 blockquote:before,
 blockquote:after {
   color: #46483f;
-  font: 5vw Georgia;
+  font: clamp(38px, 4vw, 60px) Georgia;
   position: absolute;
   line-height: 1;
+  opacity: 0.75;
+  animation: quote-float 5s ease-in-out infinite alternate;
 }
 blockquote:before {
   content: '“';
-  left: -2.5vw;
-  top: -1vw;
+  left: -2.2vw;
+  top: -0.5vw;
 }
 blockquote:after {
   content: '”';
-  right: -2.5vw;
-  bottom: -2vw;
+  right: -2.2vw;
+  bottom: -1.4vw;
+  animation-delay: -2.5s;
+}
+@keyframes quote-float {
+  to {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
 }
 #credit {
   color: #a6a8a3;
   justify-content: center;
-  margin-top: 2vw;
+  margin-top: clamp(14px, 1.4vw, 22px);
 }
 #authors {
   gap: 0.55vw;
-  height: 3.8vw;
+  height: clamp(42px, 3.4vw, 52px);
 }
 .author {
   border-radius: 4em;
   background: #282926;
-  font-size: 1vw;
+  font-size: clamp(12px, 0.94vw, 14px);
   white-space: nowrap;
-  padding: 0.23em;
-  transition: 0.45s;
+  padding: 0.24em;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+.author:hover {
+  transform: translateY(-2px) scale(1.03);
 }
 .author img {
-  width: 3em;
-  height: 3em;
+  width: 2.8em;
+  height: 2.8em;
   border-radius: 50%;
   object-fit: cover;
+  transition: box-shadow 0.35s var(--ease);
+}
+.author.active img {
+  box-shadow: 0 0 0 2px var(--lime);
 }
 .author span {
   overflow: hidden;
   max-width: 0;
-  transition: 0.42s var(--ease);
+  transition:
+    max-width 0.48s var(--ease),
+    margin 0.48s var(--ease);
 }
 .author:is(:hover, :focus-visible, .active) span {
   max-width: 15em;
@@ -1338,10 +1393,40 @@ blockquote:after {
 .author.active {
   background: var(--paper);
   color: var(--ink);
+  font-weight: 500;
+}
+.review-progress {
+  width: min(160px, 34%);
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: clamp(14px, 1.2vw, 18px);
+}
+.review-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--green), var(--lime));
+}
+@keyframes review-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 #project {
-  font-size: 1.06vw;
-  margin-top: 2.2vw;
+  font-size: clamp(13px, 0.98vw, 15px);
+  margin-top: clamp(14px, 1.3vw, 20px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  line-height: 1;
 }
 #support {
   margin-block: 13vw;
@@ -2761,20 +2846,23 @@ dialog .close {
   .scroll-hint {
     display: none;
   }
-  #contact,
   #reviews {
     width: 92%;
     border-radius: 24px;
-    padding: 48px 4%;
-    min-height: 400px;
+    padding: 36px 20px;
+    min-height: 340px;
   }
   .quote {
-    margin: 32px 0 24px;
+    margin: 22px 0 18px;
   }
   blockquote {
-    width: 76vw;
-    font-size: 5.6vw;
-    line-height: 1.18;
+    width: 100%;
+    font-size: 5vw;
+    line-height: 1.24;
+  }
+  blockquote:before,
+  blockquote:after {
+    display: none;
   }
   #credit {
     margin-top: 20px;
@@ -2932,6 +3020,12 @@ dialog .close {
   .lockup-meta {
     gap: 10px;
     margin-top: 12px;
+  }
+  #contact {
+    width: 92%;
+    border-radius: 24px;
+    padding: 48px 4%;
+    min-height: 400px;
   }
   .trust {
     font-size: 11px;

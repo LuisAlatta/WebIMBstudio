@@ -1,5 +1,6 @@
 ---
 import { type Language, translate, content, photo } from '../data/site'
+import Arrow from './Arrow.astro'
 
 interface Props {
   lang: Language
@@ -14,12 +15,25 @@ const { reviews } = content[lang]
     <blockquote aria-live="polite">{reviews[0].quote}</blockquote>
     <small id="credit">{reviews[0].name} · {tr("Founder", "Fundador")}, {reviews[0].company}</small>
   </div>
-  <div id="authors">
-    {reviews.map(({name,photo:id,company,quote,project},i) =>
-      <button class:list={['author',{active:i===0}]} aria-pressed={i===0} data-quote={quote} data-credit={name+' · '+tr('Founder','Fundador')+', '+company} data-case={project}>
-        <img src={photo(id)} alt="" loading="lazy"/><span>{name}</span>
+  <div id="authors" role="tablist" aria-label={tr("Choose a client", "Elige un cliente")}>
+    {reviews.map(({ name, photo: id, company, quote, project }, i) => (
+      <button
+        role="tab"
+        class:list={['author', { active: i === 0 }]}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        data-quote={quote}
+        data-credit={name + ' · ' + tr('Founder', 'Fundador') + ', ' + company}
+        data-case={project}
+      >
+        <img src={photo(id)} alt="" loading="eager" />
+        <span>{name}</span>
       </button>
-    )}
-</div>
-  <button id="project" data-project={reviews[0].project} class="more">{tr("View project", "Ver proyecto")}</button>
+    ))}
+  </div>
+  <div class="review-progress" aria-hidden="true"><i id="review-bar"></i></div>
+  <button id="project" data-project={reviews[0].project} class="more">
+    <span>{tr("View project", "Ver proyecto")}</span>
+    <Arrow />
+  </button>
 </section>
