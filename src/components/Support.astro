@@ -93,7 +93,7 @@ const doubled = [...tasks, ...tasks]
               { id: 'avatar-b', top: '38%', left: '46%', bg: '#dbece4', delay: '-1.2s' },
             ].map((a) => (
               <span class="funnel-av" style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--delay:${a.delay}`}>
-                <img src={photo(a.id)} alt="" loading="lazy" />
+                <img src={photo(a.id)} alt="" loading="eager" decoding="async" />
               </span>
             ))}
             <i class="spark s1"></i>
