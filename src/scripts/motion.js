@@ -57,10 +57,10 @@ const path = $('.route path'),
   length = path.getTotalLength()
 const stepNodes = all('.step')
 
-// Progress follows the vertical position of the route, including two loops.
+// Progress follows the vertical position of the route, ending cleanly at the badge hanger ring.
 const milestones = [[0, 0]]
 let last = 0
-for (const [x, y] of [...stages, [490, 1271], [720, 1420], [1010, 1380]]) {
+for (const [x, y] of [...stages, [490, 1271], [720, 1416]]) {
   let distance = Infinity,
     best = 0
   for (let l = last; l <= length; l += 5) {
@@ -74,13 +74,13 @@ for (const [x, y] of [...stages, [490, 1271], [720, 1420], [1010, 1380]]) {
   last = best
   milestones.push([y, best])
 }
-milestones.at(-2)[0] = 1500
-milestones.at(-1)[0] = 1600
+milestones.at(-1)[0] = 1420
+milestones.at(-1)[1] = length
 path.style.strokeDasharray = length
 
 function route() {
   const rect = $('.journey').getBoundingClientRect()
-  const y = reduced ? 1600 : clamp(((0.72 * innerHeight - rect.top) / rect.height) * 1440, 0, 1600)
+  const y = reduced ? 1420 : clamp(((0.76 * innerHeight - rect.top) / rect.height) * 1440, 0, 1420)
   let index = milestones.findIndex(([height]) => height >= y)
   index = Math.max(1, index)
   const [start, a] = milestones[index - 1],

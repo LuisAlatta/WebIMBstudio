@@ -1139,10 +1139,9 @@ h1 {
   color: var(--gray);
 }
 #process {
-  background: linear-gradient(180deg, #0e3bd9 0%, #09279e 34%, #061b6e 66%, #030e3d 100%);
+  background: linear-gradient(180deg, #0e3bd9 0%, #09279e 34%, #061b6e 68%, #05165e 100%);
   position: relative;
   color: white;
-  isolation: isolate;
 }
 .process-body {
   position: relative;
@@ -1154,11 +1153,13 @@ h1 {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-image:
     linear-gradient(#f9f9f90f 1px, transparent 1px), linear-gradient(90deg, #f9f9f90f 1px, transparent 1px);
   background-size: 5.6vw 5.6vw;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
 }
 .intro {
   position: absolute;
@@ -1187,7 +1188,7 @@ h1 {
   inset: 0 0 auto;
   height: 144vw;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 .route {
   width: 100%;
@@ -1273,7 +1274,26 @@ h1 {
   min-height: 62vw;
   padding: 20vw 8% 3vw;
 }
+#about:before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 22vw;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #05165e 0%,
+    #0b2a94 16%,
+    #2453d6 34%,
+    #6a9df7 56%,
+    #cddfff 78%,
+    rgba(249, 249, 249, 0) 100%
+  );
+}
 .profile {
+  position: relative;
+  z-index: 3;
   width: 48vw;
 }
 .profile .eyebrow {
@@ -1426,7 +1446,7 @@ h1 {
   top: 20vw;
   width: 0;
   height: 0;
-  z-index: 2;
+  z-index: 4;
   transform-origin: top center;
 }
 #strap {
@@ -3103,7 +3123,7 @@ dialog .close {
   }
   .journey {
     top: 2vw;
-    height: 239.6vw;
+    height: 248vw;
   }
   .step {
     gap: 1.6vw;
@@ -3154,6 +3174,9 @@ dialog .close {
     height: auto;
     min-height: 0;
     padding: 112vw 5% 6vw;
+  }
+  #about:before {
+    height: 38vw;
   }
   .tools {
     margin: 34px auto 56px;
