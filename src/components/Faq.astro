@@ -24,22 +24,26 @@ const { questions } = content[lang]
       const open = i === 0
       return (
         <div class="question">
-          <div class="answer" id={'answer' + i} aria-hidden={open ? 'false' : 'true'}>
-            <div>
-              <p>
-                <span class="faq-brand">
-                  <span class="faq-mark"><img src={brand.logo} alt="" /></span>
-                  {brand.upper}
-                </span>
-                <span>{answer}</span>
-              </p>
+          <div class="q-pocket">
+            <div class="answer" id={'answer' + i} aria-hidden={open ? 'false' : 'true'}>
+              <div class="answer-inner">
+                <div class="answer-sheet">
+                  <p>
+                    <span class="faq-brand">
+                      <span class="faq-mark"><img src={brand.logo} alt="" /></span>
+                      {brand.name}
+                    </span>
+                    <span>{answer}</span>
+                  </p>
+                </div>
+              </div>
             </div>
+            <button aria-expanded={open ? 'true' : 'false'} aria-controls={'answer' + i}>
+              <span class="q-num">{number(i)}</span>
+              <span class="q-text">{question}</span>
+              <i aria-hidden="true"><svg><use href="#plus" /></svg></i>
+            </button>
           </div>
-          <button aria-expanded={open ? 'true' : 'false'} aria-controls={'answer' + i}>
-            <span>{number(i)}</span>
-            {question}
-            <i aria-hidden="true"><svg><use href="#plus" /></svg></i>
-          </button>
         </div>
       )
     })}

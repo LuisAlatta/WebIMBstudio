@@ -1547,43 +1547,85 @@ blockquote:after {
   text-decoration: underline;
 }
 .question {
-  background: #151613;
-  border-radius: 1.7vw;
-  box-shadow: 0 0.6vw 1.6vw #10121112;
-  position: relative;
-  margin-bottom: 1.55vw;
-  padding: 0.3vw 0.3vw 0;
+  background: #ecece9;
+  border: 1px solid #e1e2de;
+  border-radius: 1.85vw;
+  padding: 0.48vw;
+  margin-bottom: 1.2vw;
+  box-shadow: 0 0.4vw 1.4vw rgba(16, 18, 16, 0.04);
 }
-.question > button {
+.q-pocket {
   position: relative;
-  border-top-left-radius: 0 !important;
+  background:
+    radial-gradient(circle at 18% 0%, #2a2c29 0%, #191a18 58%, #151614 100%);
+  border-radius: 1.42vw;
+  overflow: hidden;
+  padding-top: 0.72vw;
+  transition: padding-top 0.45s var(--ease);
+}
+.question:has([aria-expanded='true']) .q-pocket {
+  padding-top: 0.95vw;
+}
+.q-pocket > button {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 1vw;
-  width: calc(100% + 0.6vw);
-  margin-left: -0.3vw;
-  height: 6.2vw;
-  border-radius: 1.7vw;
-  background: linear-gradient(#fff, #f4f5f1);
-  border: 1px solid #e4e6e1;
-  padding: 0 1.2vw 0 2vw;
-  font-size: 1.72vw;
-  letter-spacing: -0.037em;
+  gap: 1.35vw;
+  width: 100%;
+  min-height: 6.4vw;
+  padding: 1.55vw 1.5vw 1.1vw 1.9vw;
   text-align: left;
+  color: var(--ink);
+  transition: margin-top 0.48s var(--ease);
 }
-.question > button:before {
+.question:has([aria-expanded='true']) .q-pocket > button {
+  margin-top: -1.45vw;
+}
+.q-pocket > button:before {
   content: '';
   position: absolute;
-  top: -1.16vw;
-  left: -1px;
-  width: 36%;
-  height: 1.7vw;
-  background: white;
-  clip-path: polygon(0 100%, 0 67%, 3% 20%, 7% 0, 85% 0, 88% 5%, 100% 100%);
-  border-radius: 1.1vw 0 0 0;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.88) 38%,
+    rgba(255, 255, 255, 0.97) 75%,
+    rgba(255, 255, 255, 0.995) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-mask: url('/assets/faq-flap-mask.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/faq-flap-mask.svg') center / 100% 100% no-repeat;
 }
-.question button span {
-  font-size: 2.3vw;
+.q-pocket > button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/faq-flap-rim.svg') center / 100% 100% no-repeat;
+}
+.q-pocket > button > * {
+  position: relative;
+  z-index: 1;
+}
+.q-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.85vw;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  flex: none;
+}
+.q-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.38vw;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
 }
 .question button i {
   margin-left: auto;
@@ -1594,7 +1636,7 @@ blockquote:after {
   place-items: center;
   flex: none;
   font-style: normal;
-  width: 3.45vw;
+  width: 3vw;
   aspect-ratio: 1;
   transition:
     background 0.35s,
@@ -1604,7 +1646,7 @@ blockquote:after {
 .question button i svg {
   width: 44%;
   height: 44%;
-  stroke-width: 2.1;
+  stroke-width: 2;
 }
 .question button:hover i,
 .question button[aria-expanded='true'] i {
@@ -1616,47 +1658,51 @@ blockquote:after {
 }
 .answer {
   display: grid;
-  transition:
-    grid-template-rows 0.55s var(--ease),
-    padding-top 0.55s var(--ease);
   grid-template-rows: 0fr;
-  padding-top: 1.85vw;
+  padding: 0 0.95vw;
+  transition: grid-template-rows 0.55s var(--ease);
 }
-.answer > div {
+.answer-inner {
   overflow: hidden;
+}
+.answer-sheet {
   background: white;
-  border-radius: 1.35vw 1.35vw 0 0;
-  border: 1.5px solid transparent;
+  border-radius: 1.1vw 1.1vw 0 0;
+  border: 1.6px solid transparent;
   transition: border-color 0.4s;
 }
-.question:has([aria-expanded='true']) .answer > div {
+.question:has([aria-expanded='true']) .answer-sheet {
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
     linear-gradient(115deg, #005840 0%, #6ac217 55%, #e7ff25 100%) border-box;
 }
 .answer p {
-  padding: 1.6vw 2vw 2.4vw;
+  padding: 1.45vw 1.7vw 2.7vw;
   margin: 0 !important;
   width: auto !important;
+  font-size: 1.08vw;
+  line-height: 1.55;
+  color: #565955;
 }
 .faq-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.55em;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.94em;
+  font-size: 0.96em;
   color: var(--ink);
-  margin-bottom: 0.85em;
+  margin-bottom: 0.8em;
 }
 .faq-mark {
-  width: 2.15em;
-  height: 2.15em;
+  width: 2em;
+  height: 2em;
   border-radius: 50%;
   background: var(--ink);
   display: grid;
   place-items: center;
   flex: none;
-  padding: 0.25em;
+  padding: 0.24em;
 }
 .faq-mark img {
   width: 100%;
@@ -1668,7 +1714,6 @@ blockquote:after {
 }
 .question:has([aria-expanded='true']) .answer {
   grid-template-rows: 1fr;
-  padding-top: 0.5vw;
 }
 .brand-lockup {
   margin: 2vw auto 4.2vw;
@@ -2578,39 +2623,43 @@ dialog .close {
     margin-top: 16px;
   }
   .question {
-    border-radius: 15px;
-    padding: 2px 2px 0;
+    border-radius: 20px;
+    padding: 5px;
     margin-bottom: 14px;
   }
-  .answer {
-    padding-top: 16px;
+  .q-pocket {
+    border-radius: 16px;
+    padding-top: 10px;
   }
-  .answer > div {
+  .question:has([aria-expanded='true']) .q-pocket {
+    padding-top: 12px;
+  }
+  .answer {
+    padding: 0 10px;
+  }
+  .answer-sheet {
     border-radius: 12px 12px 0 0;
   }
   .answer p {
-    padding: 18px 16px 25px;
-  }
-  .question > button {
+    padding: 16px 16px 30px;
     font-size: 14px;
-    min-height: 56px;
-    height: auto;
-    border-radius: 14px;
-    padding: 10px 12px;
+  }
+  .q-pocket > button {
+    min-height: 68px;
+    padding: 18px 12px 12px 14px;
     gap: 10px;
-    width: calc(100% + 4px);
-    margin-left: -2px;
   }
-  .question > button:before {
-    height: 12px;
-    top: -10px;
-    border-radius: 10px 0 0 0;
+  .question:has([aria-expanded='true']) .q-pocket > button {
+    margin-top: -16px;
   }
-  .question button span {
+  .q-num {
     font-size: 18px;
   }
+  .q-text {
+    font-size: 14px;
+  }
   .question button i {
-    width: 30px;
+    width: 32px;
   }
   .brand-lockup {
     margin: 8px auto 28px;
