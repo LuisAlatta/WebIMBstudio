@@ -175,19 +175,20 @@ function detail(title, subtitle, description, labels = '', url = '') {
       '</h2><p>' +
       description +
       '</p>' +
-      (labels ? tags(labels) : '') +
-      '<div class="modal-actions"><button class="call">' +
-      call +
-      '</button>' +
       (url
-        ? '<a class="more" href="' +
+        ? '<div class="modal-meta">' +
+          (labels ? tags(labels) : '') +
+          '<a class="visit-btn" href="' +
           url +
-          '" target="_blank" rel="noopener noreferrer">' +
+          '" target="_blank" rel="noopener noreferrer"><span>' +
           tr('Visit website', 'Visitar sitio web') +
+          '</span>' +
           arrow +
-          '</a>'
-        : '') +
-      '</div>',
+          '</a></div>'
+        : (labels ? tags(labels) : '') +
+          '<div class="modal-actions"><button class="call">' +
+          call +
+          '</button></div>'),
   )
 }
 

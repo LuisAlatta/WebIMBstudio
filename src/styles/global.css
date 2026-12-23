@@ -702,8 +702,10 @@ h1 {
 }
 .brands small {
   flex: none;
+  display: block;
   color: var(--gray);
-  font-size: clamp(12px, 0.92vw, 15px);
+  font-size: clamp(16px, 1.38vw, 22px);
+  line-height: 1.25;
 }
 .rail {
   overflow: hidden;
@@ -2891,6 +2893,50 @@ dialog .close:hover {
 #detail .tags span {
   padding: 0.45em 0.95em;
 }
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-top: 22px;
+}
+#detail .modal-meta .tags {
+  margin: 0;
+}
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  padding: 0.62em 1.2em;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(26, 86, 255, 0.24);
+  transition:
+    background 0.28s var(--ease),
+    transform 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+.visit-btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  transition: transform 0.28s var(--ease);
+}
+.visit-btn:hover {
+  background: #0f3fe0;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(26, 86, 255, 0.34);
+}
+.visit-btn:hover svg {
+  transform: translateX(0.22em);
+}
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2924,7 +2970,7 @@ dialog .close:hover {
   object-fit: cover;
   border-radius: 18px;
   border: 1px solid rgba(25, 27, 25, 0.08);
-  margin-top: 28px;
+  margin-top: 24px;
 }
 #detail .grid {
   display: grid;
@@ -3142,7 +3188,8 @@ dialog .close:hover {
     display: block;
   }
   .brands small {
-    font-size: 12px;
+    font-size: 16px;
+    line-height: 1.25;
     margin-bottom: 24px;
   }
   .logos {
