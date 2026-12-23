@@ -282,7 +282,7 @@ export function initHeroLens() {
     const isPhone = window.innerWidth <= 760
     gap = isPhone ? 10 : 14
     cardW = isPhone ? vw * 0.64 : Math.min(vw * 0.205, 470)
-    cardH = Math.min(cardW / CARD_ASPECT, vh * 0.92)
+    cardH = Math.min(cardW / CARD_ASPECT, vh * 0.76)
     cardW = cardH * CARD_ASPECT
     step = cardW + gap
     loopSpan = step * count
