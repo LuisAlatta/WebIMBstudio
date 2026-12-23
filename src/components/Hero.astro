@@ -63,27 +63,32 @@ const pictures = [
   </div>
 </section>
 <div class="brands wrap">
-  <small>
-    {lang === 'es' ? (
-      <>Marcas con las que<br />trabajamos</>
-    ) : (
-      <>Brands we’ve<br />built for</>
-    )}
-  </small>
+  <small>{tr("Brands we’ve built for", "Marcas con las que trabajamos")}</small>
   <div class="rail">
     {[0, 1].map((i) => (
       <div class="logos" aria-hidden={i === 1}>
         {clientBrands.map((item) => (
-          <img
-            class="brand-logo"
-            src={item.src}
-            alt={i === 0 ? item.name : ''}
-            width={item.width}
-            height={item.height}
-            style={`--scale:${item.scale}`}
-            decoding="async"
-            draggable="false"
-          />
+          <span class="brand-logo" style={`--scale:${item.scale}`}>
+            <img
+              class="logo-gray"
+              src={item.src}
+              alt={i === 0 ? item.name : ''}
+              width={item.width}
+              height={item.height}
+              decoding="async"
+              draggable="false"
+            />
+            <img
+              class="logo-color"
+              src={item.colorSrc}
+              alt=""
+              aria-hidden="true"
+              width={item.width}
+              height={item.height}
+              decoding="async"
+              draggable="false"
+            />
+          </span>
         ))}
       </div>
     ))}
