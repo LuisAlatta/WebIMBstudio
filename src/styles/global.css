@@ -579,9 +579,9 @@ h1 {
   outline: none;
 }
 #hero-lens-canvas:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 1.5px solid rgba(0, 88, 64, 0.45);
   outline-offset: -3px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 #hero-lens-stage.dragging #hero-lens-canvas {
   cursor: grabbing;

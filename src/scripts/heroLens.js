@@ -47,9 +47,8 @@ uniform vec2 uPadding;
 uniform float uLensStrength;
 varying vec2 vUv;
 
-const float PI = 3.14159265359;
-const float ROT_RAD = 65.0 * PI / 180.0;
-const float REF_ASPECT = 1440.0 / 1028.0;
+const float ROT_RAD = 1.13446401;
+const float REF_ASPECT = 1.40077821;
 
 vec2 toPaddedUv(vec2 uv) {
   return (uv * uViewport + uPadding) / (uViewport + 2.0 * uPadding);
@@ -154,9 +153,11 @@ export function initHeroLens() {
   renderer.setClearColor(0xf9f9f9, 1)
 
   const flatScene = new THREE.Scene()
-  const flatCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10)
+  const flatCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 20)
+  flatCamera.position.z = 5
   const postScene = new THREE.Scene()
-  const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
+  const postCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10)
+  postCamera.position.z = 1
 
   const sharedGeo = new THREE.PlaneGeometry(1, 1)
   const loader = new THREE.TextureLoader()
@@ -198,6 +199,7 @@ export function initHeroLens() {
       })
       materials.push(mat)
       const mesh = new THREE.Mesh(sharedGeo, mat)
+      mesh.frustumCulled = false
       flatScene.add(mesh)
       cardGroups.push({
         mesh,
@@ -232,6 +234,7 @@ export function initHeroLens() {
     },
   })
   const postQuad = new THREE.Mesh(postGeo, postMat)
+  postQuad.frustumCulled = false
   postScene.add(postQuad)
 
   stage.classList.add('webgl')
@@ -260,9 +263,9 @@ export function initHeroLens() {
   let snapPending = false
   let lastDragRelease = 0
 
-  // Entrance timeline
-  let elapsed = reduced ? 10 : 0
-  const entranceStartDelay = 0.95 // align after preloader wipe
+  // Entrance timeline (wall-clock so background tab init never freezes invisible)
+  const initTime = performance.now()
+  const entranceStartDelay = 0.15
 
   // Lifecycle state
   let rafId = 0
@@ -472,9 +475,9 @@ export function initHeroLens() {
     const frames = dt * 60
 
     if (!reduced) {
-      elapsed += dt
+      const elapsed = (now - initTime) / 1000
       const tIntro = Math.max(0, elapsed - entranceStartDelay)
-      const lensT = clamp((tIntro - 0.55) / 0.75, 0, 1)
+      const lensT = clamp((tIntro - 0.35) / 0.7, 0, 1)
       postMat.uniforms.uLensStrength.value = 1 - Math.pow(1 - lensT, 3)
 
       // Drag release inertia & 120ms snap to nearest card
@@ -511,8 +514,8 @@ export function initHeroLens() {
     }
 
     // Centered modular wrapping across 3 repeated copies
-    const wrappedBase = ((((currentX % loopSpan) + loopSpan) % loopSpan))
-    const tIntro = reduced ? 10 : Math.max(0, elapsed - entranceStartDelay)
+    const wrappedBase = ((currentX % loopSpan) + loopSpan) % loopSpan
+    const tIntro = reduced ? 10 : Math.max(0, (now - initTime) / 1000 - entranceStartDelay)
 
     for (let idx = 0; idx < cardGroups.length; idx++) {
       const item = cardGroups[idx]
