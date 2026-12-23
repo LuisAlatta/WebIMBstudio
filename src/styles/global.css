@@ -1100,9 +1100,6 @@ footer small:before,
 }
 .strata-under-copy small:before,
 .strata-paper-copy small:before {
-  content: '';
-  width: 1.8em;
-  height: 1px;
   background: currentColor;
 }
 .strata-paper-copy small {

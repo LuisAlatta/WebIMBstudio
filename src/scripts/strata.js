@@ -499,11 +499,11 @@ export function initStrata() {
     prevProgress = nextP
     progress = nextP
 
-    if (progress <= 0.0005) {
+    if (progress <= 0.002) {
       applyExactSolid()
       return
     }
-    if (progress >= 0.9995) {
+    if (progress >= 0.995) {
       applyExactUncovered()
       return
     }
@@ -593,15 +593,34 @@ export function initStrata() {
   // Event handlers
   const onScroll = () => {
     if (disposed || !ready) return
-    if (userPaused) return
+    if (userPaused || modalBlocked) return
     const sy = window.scrollY
     if (sy === lastScrollCheck && !needsForceRender) return
     lastScrollCheck = sy
-    if (isReduced) {
-      renderFrame(performance.now(), 0.016)
+
+    const r = runway.getBoundingClientRect()
+    inView = r.bottom > -120 && r.top < window.innerHeight + 120
+    if (!inView) {
+      stopLoop()
       return
     }
-    needsForceRender = true
+
+    const now = performance.now()
+    if (isReduced) {
+      renderFrame(now, 0.016)
+      return
+    }
+
+    const dt = Math.min(Math.max((now - lastRenderTime) / 1000, 1 / 120), 0.08)
+    const nextP = readProgress()
+    const jumped = Math.abs(nextP - prevProgress) > 0.01 || nextP <= 0.002 || nextP >= 0.995
+    if (jumped || now - lastRenderTime >= FPS_INTERVAL - 1) {
+      lastRenderTime = now
+      needsForceRender = false
+      renderFrame(now, dt)
+    } else {
+      needsForceRender = true
+    }
     if (shouldRunLoop()) startLoop()
   }
 
@@ -639,6 +658,12 @@ export function initStrata() {
     })
     if (drops.length > MAX_DROPS) drops.shift()
     needsForceRender = true
+    if (now - lastRenderTime >= FPS_INTERVAL - 1) {
+      const dt = Math.min(Math.max((now - lastRenderTime) / 1000, 1 / 120), 0.08)
+      lastRenderTime = now
+      needsForceRender = false
+      renderFrame(now, dt)
+    }
     startLoop()
   }
 
