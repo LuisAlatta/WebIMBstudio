@@ -1072,7 +1072,7 @@ footer small:before,
   box-shadow: 0 0 0 0.22em #15803d22;
 }
 .profile h2 {
-  margin: 1.8vw 0 1.3vw;
+  margin: 0 0 1.3vw;
   font-size: 3.94vw;
 }
 .profile h3 {
@@ -2450,7 +2450,7 @@ dialog .close {
   }
   .profile h2 {
     font-size: 7.5vw;
-    margin: 24px 0 18px;
+    margin: 0 0 18px;
   }
   .profile h3 {
     font-size: 4.7vw;
