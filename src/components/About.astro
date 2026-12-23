@@ -1,5 +1,6 @@
 ---
 import { type Language, translate, brand } from '../data/site'
+import { techTools } from '../data/techIcons'
 import CallButton from './CallButton.astro'
 import Arrow from './Arrow.astro'
 import Socials from './Socials.astro'
@@ -10,40 +11,9 @@ interface Props {
 const { lang } = Astro.props
 const tr = translate(lang)
 
-const tools = [
-  {
-    name: 'Figma',
-    svg: '<path d="M9 4h3a2.5 2.5 0 0 1 0 5H9V4Zm0 5h3a2.5 2.5 0 0 1 0 5H9V9Zm0 5h2.5a2.5 2.5 0 1 1-2.5 2.5V14Zm6-5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm0-5a2.5 2.5 0 0 1 0 5h-3V4h3Z"/>',
-  },
-  {
-    name: 'Framer',
-    svg: '<path d="M6 4h12v5h-6l6 6H6v-5h6L6 4Zm0 11h6v5l-6-5Z"/>',
-  },
-  {
-    name: 'Webflow',
-    svg: '<path d="m4 7 3.2 10 3.1-6.5L12.8 17 16 10.5 18.2 17 21 7h-3.1l-1.3 5-2.1-5h-2.6l-2.1 5.2L8.1 7H4Z"/>',
-  },
-  {
-    name: 'WordPress',
-    svg: '<circle cx="12" cy="12" r="8"/><path d="M6.2 9.2 9.5 18m2.5-9.5L15 18m-5.5-8.8 2.5 6.8 2.5-6.8"/>',
-  },
-  {
-    name: 'React',
-    svg: '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(120 12 12)"/>',
-  },
-  {
-    name: 'Next.js',
-    svg: '<circle cx="12" cy="12" r="8"/><path d="M9 16V8l7.4 9.5M15 8v5"/>',
-  },
-  {
-    name: 'Tailwind CSS',
-    svg: '<path d="M5 10.5c1-2.2 2.4-3.3 4.3-3.3 2.8 0 3.2 2.1 4.6 2.5 1 .3 1.9-.1 2.9-1.2-1 2.2-2.4 3.3-4.3 3.3-2.8 0-3.2-2.1-4.6-2.5-1-.3-1.9.1-2.9 1.2Zm2.2 4.3c1-2.2 2.4-3.3 4.3-3.3 2.8 0 3.2 2.1 4.6 2.5 1 .3 1.9-.1 2.9-1.2-1 2.2-2.4 3.3-4.3 3.3-2.8 0-3.2-2.1-4.6-2.5-1-.3-1.9.1-2.9 1.2Z"/>',
-  },
-  {
-    name: 'JavaScript',
-    svg: '<path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z"/><path d="M10.5 9.5v4.3a1.7 1.7 0 0 1-3 .9m6.3-4.9c-1.1-.6-2.5-.1-2.5.9 0 1.4 3 1.1 3 2.7 0 1.2-1.5 1.7-2.9 1"/>',
-  },
-]
+const split = Math.ceil(techTools.length / 2)
+const row1 = techTools.slice(0, split)
+const row2 = techTools.slice(split)
 ---
 <section id="about">
   <div class="profile reveal">
@@ -67,22 +37,43 @@ const tools = [
       <img src="/assets/10.webp" draggable="false" alt="" />
     </div>
   </div>
-  <small class="scroll-hint">
-    {tr("Scroll to see", "Desliza para ver")}
-    <svg class="inline-icon" aria-hidden="true"><use href="#arrow-down" /></svg>
-  </small>
 </section>
 <div class="tools wrap">
   <small>{tr("Tools we use", "Herramientas que usamos")}</small>
-  <div class="rail">
-    {[0, 1].map((dup) => (
-      <div class="tool-track" aria-hidden={dup === 1}>
-        {tools.map((tool) => (
-          <div class="tool-card" title={tool.name} aria-label={tool.name}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={tool.svg} />
-          </div>
-        ))}
-      </div>
-    ))}
+  <div class="tools-rows">
+    <div class="rail">
+      {[0, 1].map((dup) => (
+        <div class="tool-track" aria-hidden={dup === 1}>
+          {row1.map((tool) => (
+            <div class="tool-card" style={`--brand:${tool.color}`} title={tool.name} aria-label={tool.name}>
+              <svg
+                class:list={{ 'is-stroke': tool.stroke }}
+                viewBox={tool.viewBox}
+                aria-hidden="true"
+                set:html={tool.svg}
+              />
+              <span>{tool.name}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="rail">
+      {[0, 1].map((dup) => (
+        <div class="tool-track reverse" aria-hidden={dup === 1}>
+          {row2.map((tool) => (
+            <div class="tool-card" style={`--brand:${tool.color}`} title={tool.name} aria-label={tool.name}>
+              <svg
+                class:list={{ 'is-stroke': tool.stroke }}
+                viewBox={tool.viewBox}
+                aria-hidden="true"
+                set:html={tool.svg}
+              />
+              <span>{tool.name}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
   </div>
 </div>

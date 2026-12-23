@@ -1120,8 +1120,9 @@ footer small:before,
 #about {
   scroll-margin-top: -12vw;
   position: relative;
-  height: 76vw;
-  padding: 23vw 8% 0;
+  height: auto;
+  min-height: 62vw;
+  padding: 20vw 8% 3vw;
 }
 .profile {
   width: 48vw;
@@ -1195,53 +1196,84 @@ footer small:before,
   color: var(--lime);
   transform: translateY(-2px);
 }
-.scroll-hint {
-  margin-top: 4.5vw;
-  color: var(--gray);
-}
 .tools {
-  margin-block: 1vw 10vw;
+  margin-block: 0 7vw;
   display: flex;
   flex-direction: column;
-  gap: 1.6vw;
+  gap: 1.4vw;
 }
 .tools small {
   color: var(--gray);
 }
+.tools-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+}
 .tool-track {
   display: flex;
   align-items: center;
-  gap: 1.15vw;
-  padding-right: 1.15vw;
+  gap: 1vw;
+  padding-right: 1vw;
   flex: none;
-  animation: slide 32s linear infinite;
+  animation: slide 46s linear infinite;
+}
+.tool-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 50s;
 }
 .tools .rail:hover .tool-track {
   animation-play-state: paused;
 }
 .tool-card {
-  width: 6.2vw;
-  aspect-ratio: 1;
-  border-radius: 1.25vw;
+  width: clamp(78px, 6.6vw, 102px);
+  height: clamp(76px, 6.2vw, 96px);
+  padding: 0.7vw 0.5vw;
+  border-radius: 1.15vw;
   background: white;
   border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: #8c8f88;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45vw;
+  color: var(--brand, var(--ink));
   transition:
-    border-color 0.3s,
-    color 0.3s,
-    transform 0.3s var(--ease);
+    border-color 0.3s var(--ease),
+    transform 0.32s var(--ease),
+    box-shadow 0.32s var(--ease);
 }
 .tool-card:hover {
-  color: var(--ink);
-  border-color: #c6cac2;
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand, var(--green)) 45%, #d6dad4);
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--brand, #005840) 38%, transparent);
 }
 .tool-card svg {
-  width: 42%;
-  height: 42%;
-  stroke-width: 1.65;
+  width: clamp(24px, 2.25vw, 34px);
+  height: clamp(24px, 2.25vw, 34px);
+  fill: currentColor;
+  stroke: none;
+  flex: none;
+  transition: transform 0.32s var(--ease);
+}
+.tool-card svg.is-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+.tool-card:hover svg {
+  transform: scale(1.1);
+}
+.tool-card span {
+  font-size: clamp(10px, 0.72vw, 12px);
+  font-weight: 500;
+  color: var(--gray);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.tool-card:hover span {
+  color: var(--ink);
 }
 #hanger {
   position: absolute;
@@ -2925,22 +2957,26 @@ dialog .close {
   #about {
     scroll-margin-top: -22vw;
     height: auto;
-    padding: 115vw 5% 12vw;
-  }
-  .profile .eyebrow {
-    margin-bottom: 12px;
+    min-height: 0;
+    padding: 112vw 5% 6vw;
   }
   .tools {
-    margin: 24px auto 72px;
-    gap: 16px;
+    margin: 10px auto 56px;
+    gap: 14px;
+  }
+  .tools-rows {
+    gap: 10px;
   }
   .tool-track {
-    gap: 12px;
-    padding-right: 12px;
+    gap: 10px;
+    padding-right: 10px;
   }
   .tool-card {
-    width: 64px;
+    width: 78px;
+    height: 74px;
+    padding: 8px 6px;
     border-radius: 14px;
+    gap: 6px;
   }
   #hanger {
     top: 33.3vw;
