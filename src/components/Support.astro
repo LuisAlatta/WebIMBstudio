@@ -85,14 +85,18 @@ const doubled = [...tasks, ...tasks]
           </svg>
           <div class="funnel-avatars" aria-hidden="true">
             {[
-              { id: 'avatar-c', top: '26%', left: '28%', bg: '#dceeff', delay: '0s' },
-              { id: 'avatar-a', top: '19%', left: '40%', bg: '#e6f2ff', delay: '-0.8s' },
-              { id: 'avatar-b', top: '33%', left: '53%', bg: '#d6e6ff', delay: '-1.6s' },
-              { id: 'avatar-c', top: '19%', left: '63%', bg: '#cce4ff', delay: '-2.2s' },
-              { id: 'avatar-a', top: '28%', left: '74%', bg: '#e8effa', delay: '-0.4s' },
-              { id: 'avatar-b', top: '57%', left: '44%', bg: '#d8ebff', delay: '-1.2s' },
+              { id: 'avatar-a', top: '20%', left: '22%', bg: '#dceeff', dur: '5.4s', delay: '0s', x1: '36%', y1: '24%', x2: '-18%', y2: '44%', x3: '22%', y3: '-26%', s: '1.05' },
+              { id: 'avatar-b', top: '13%', left: '38%', bg: '#e6f2ff', dur: '6.1s', delay: '-1.3s', x1: '-28%', y1: '34%', x2: '32%', y2: '22%', x3: '-16%', y3: '-20%', s: '0.95' },
+              { id: 'avatar-c', top: '15%', left: '56%', bg: '#d6e6ff', dur: '5.8s', delay: '-2.7s', x1: '30%', y1: '30%', x2: '-26%', y2: '18%', x3: '18%', y3: '-24%', s: '1.07' },
+              { id: 'avatar-a', top: '21%', left: '75%', bg: '#cce4ff', dur: '6.4s', delay: '-0.8s', x1: '-34%', y1: '28%', x2: '16%', y2: '42%', x3: '-24%', y3: '-22%', s: '0.96' },
+              { id: 'avatar-b', top: '39%', left: '31%', bg: '#e8effa', dur: '5.2s', delay: '-3.1s', x1: '38%', y1: '-22%', x2: '18%', y2: '34%', x3: '-26%', y3: '16%', s: '1.06' },
+              { id: 'avatar-c', top: '40%', left: '67%', bg: '#d8ebff', dur: '5.9s', delay: '-1.9s', x1: '-36%', y1: '-18%', x2: '-14%', y2: '36%', x3: '26%', y3: '18%', s: '0.96' },
+              { id: 'avatar-a', top: '57%', left: '49%', bg: '#e1efff', dur: '4.8s', delay: '-0.5s', x1: '34%', y1: '-26%', x2: '-30%', y2: '-16%', x3: '10%', y3: '26%', s: '1.08' },
             ].map((a) => (
-              <span class="funnel-av" style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--delay:${a.delay}`}>
+              <span
+                class="funnel-av"
+                style={`--top:${a.top};--left:${a.left};--bg:${a.bg};--dur:${a.dur};--delay:${a.delay};--x1:${a.x1};--y1:${a.y1};--x2:${a.x2};--y2:${a.y2};--x3:${a.x3};--y3:${a.y3};--s:${a.s}`}
+              >
                 <img src={photo(a.id)} alt="" loading="eager" decoding="async" />
               </span>
             ))}
