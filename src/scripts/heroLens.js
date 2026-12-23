@@ -192,7 +192,6 @@ export function initHeroLens() {
         cardGroups.forEach((item) => {
           if (item.sourceIndex === i) item.material.uniforms.uImageAspect.value = imageAspects[i]
         })
-        needsRender = true
       }
     })
     tex.colorSpace = THREE.SRGBColorSpace
@@ -277,6 +276,7 @@ export function initHeroLens() {
   let dragging = false
   let paused = false
   let prevClientX = 0
+  let prevClientY = 0
   let movedDist = 0
   let snapPending = false
   let lastDragRelease = 0
@@ -288,9 +288,7 @@ export function initHeroLens() {
   // Lifecycle state
   let rafId = 0
   let inView = true
-  let parentActive = true
   let disposed = false
-  let needsRender = true
   let lastFrameTime = performance.now()
 
   function computeLayout() {
@@ -332,7 +330,6 @@ export function initHeroLens() {
     postMat.uniforms.uViewport.value.set(vw, vh)
     postMat.uniforms.uPadding.value.set(padX, padY)
     postMat.uniforms.uLensScale.value = isPhone ? 1.04 : 1.08
-    needsRender = true
   }
 
   function snapToNearest() {
@@ -340,12 +337,8 @@ export function initHeroLens() {
     snapPending = false
   }
 
-  function markInteraction() {
-    needsRender = true
-  }
-
   function shouldRun() {
-    return !disposed && !document.hidden && inView && parentActive
+    return !disposed
   }
 
   function startLoop() {
@@ -367,21 +360,21 @@ export function initHeroLens() {
     snapPending = false
     velocity = 0
     prevClientX = e.clientX
+    prevClientY = e.clientY
     movedDist = 0
     canvas.setPointerCapture(e.pointerId)
     stage.classList.add('dragging')
-    markInteraction()
-    startLoop()
   }
   const onPointerMove = (e) => {
     if (!dragging) return
     const dx = prevClientX - e.clientX
+    const dy = prevClientY - e.clientY
     prevClientX = e.clientX
-    movedDist += Math.abs(dx)
+    prevClientY = e.clientY
+    movedDist += Math.hypot(dx, dy)
     targetX += dx
     if (reduced) currentX = targetX
     velocity = dx
-    markInteraction()
   }
   const onPointerEnd = (e) => {
     if (!dragging) return
@@ -394,6 +387,7 @@ export function initHeroLens() {
     if (e.type === 'pointerup' && movedDist < 6) {
       paused = !paused
       stage.classList.toggle('paused', paused)
+      targetX = currentX
       velocity = 0
       snapPending = false
     } else if (reduced) {
@@ -403,7 +397,6 @@ export function initHeroLens() {
       snapPending = true
       lastDragRelease = performance.now()
     }
-    markInteraction()
   }
   const onWheel = (e) => {
     const absX = Math.abs(e.deltaX)
@@ -421,8 +414,6 @@ export function initHeroLens() {
     }
     if (reduced) currentX = targetX
     snapPending = false
-    markInteraction()
-    startLoop()
   }
   const onKeyDown = (e) => {
     if (e.key === 'ArrowRight') {
@@ -438,10 +429,9 @@ export function initHeroLens() {
       e.preventDefault()
       paused = !paused
       stage.classList.toggle('paused', paused)
+      targetX = currentX
       velocity = 0
       snapPending = false
-      markInteraction()
-      startLoop()
       return
     } else {
       return
@@ -449,20 +439,6 @@ export function initHeroLens() {
     velocity = 0
     snapPending = false
     if (reduced) currentX = targetX
-    markInteraction()
-    startLoop()
-  }
-  const onVisibilityChange = () => {
-    if (shouldRun()) startLoop()
-    else stopLoop()
-  }
-  const onParentMessage = (e) => {
-    if (e.origin !== window.location.origin) return
-    if (e.data && typeof e.data === 'object' && typeof e.data.active === 'boolean') {
-      parentActive = e.data.active
-      if (shouldRun()) startLoop()
-      else stopLoop()
-    }
   }
 
   canvas.addEventListener('pointerdown', onPointerDown)
@@ -471,27 +447,31 @@ export function initHeroLens() {
   canvas.addEventListener('pointercancel', onPointerEnd)
   canvas.addEventListener('wheel', onWheel, { passive: false })
   canvas.addEventListener('keydown', onKeyDown)
-  document.addEventListener('visibilitychange', onVisibilityChange)
-  window.addEventListener('message', onParentMessage)
 
   const ro = new ResizeObserver(() => {
     computeLayout()
-    renderFrame(0.016, performance.now())
   })
   ro.observe(stage)
 
   const io = new IntersectionObserver(
     ([entry]) => {
+      // Skip only GPU drawing offscreen; the autoplay timeline keeps advancing.
       inView = entry.isIntersecting
-      if (shouldRun()) startLoop()
-      else stopLoop()
     },
     { rootMargin: '120px 0px' },
   )
   io.observe(stage)
 
-  function renderFrame(dt, now) {
+  function renderFrame(dt, now, elapsed = dt) {
     const frames = dt * 60
+
+    // Advance at a constant wall-clock rate, including during drags and after
+    // browser throttling. Only an explicit pause toggle stops autoplay.
+    if (!paused) {
+      const missedDistance = 69 * Math.max(0, elapsed - dt)
+      targetX += missedDistance + 69 * dt
+      currentX += missedDistance
+    }
 
     if (!reduced) {
       const elapsed = (now - initTime) / 1000
@@ -499,7 +479,7 @@ export function initHeroLens() {
       const lensT = clamp((tIntro - 0.35) / 0.7, 0, 1)
       postMat.uniforms.uLensStrength.value = 1 - Math.pow(1 - lensT, 3)
 
-      // Drag release inertia & continuous drift (only stops when paused by click)
+      // Drag release inertia; autoplay is independent of pointer interaction.
       if (!dragging) {
         if (Math.abs(velocity) > 0.05) {
           targetX += velocity * frames
@@ -509,9 +489,6 @@ export function initHeroLens() {
         }
         if (paused && snapPending && now - lastDragRelease >= 120 && Math.abs(velocity) < 1.8) {
           snapToNearest()
-        }
-        if (!paused) {
-          targetX += 1.15 * frames
         }
       }
 
@@ -530,6 +507,8 @@ export function initHeroLens() {
       currentX = targetX
       speedScale = 1
     }
+
+    if (!inView) return
 
     // Centered modular wrapping across 3 repeated copies
     const wrappedBase = ((currentX % loopSpan) + loopSpan) % loopSpan
@@ -574,18 +553,16 @@ export function initHeroLens() {
     renderer.setRenderTarget(null)
     renderer.clear()
     renderer.render(postScene, postCamera)
-    needsRender = false
   }
 
   function tick(now) {
     rafId = 0
     if (!shouldRun()) return
-    const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.0001), 0.05)
+    const elapsed = Math.max((now - lastFrameTime) / 1000, 0)
+    const dt = Math.min(elapsed, 0.05)
     lastFrameTime = now
-    renderFrame(dt, now)
-    if (!reduced || needsRender) {
-      rafId = requestAnimationFrame(tick)
-    }
+    renderFrame(dt, now, elapsed)
+    rafId = requestAnimationFrame(tick)
   }
 
   function dispose() {
@@ -600,8 +577,7 @@ export function initHeroLens() {
     canvas.removeEventListener('pointercancel', onPointerEnd)
     canvas.removeEventListener('wheel', onWheel)
     canvas.removeEventListener('keydown', onKeyDown)
-    document.removeEventListener('visibilitychange', onVisibilityChange)
-    window.removeEventListener('message', onParentMessage)
+    window.removeEventListener('pagehide', onPageHide)
     sharedGeo.dispose()
     postGeo.dispose()
     postMat.dispose()
@@ -611,7 +587,10 @@ export function initHeroLens() {
     renderer.dispose()
   }
 
-  window.addEventListener('pagehide', dispose, { once: true })
+  const onPageHide = (event) => {
+    if (!event.persisted) dispose()
+  }
+  window.addEventListener('pagehide', onPageHide)
 
   computeLayout()
   renderFrame(0.016, performance.now())
