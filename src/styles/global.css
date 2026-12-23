@@ -1353,7 +1353,7 @@ footer small:before,
   transform: translateY(-2px);
 }
 .tools {
-  margin-block: 0 7vw;
+  margin-block: clamp(44px, 4.6vw, 76px) 7vw;
   display: flex;
   flex-direction: column;
   gap: 1.4vw;
@@ -1361,10 +1361,8 @@ footer small:before,
 .tools small {
   color: var(--gray);
 }
-.tools-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 1vw;
+.tools .rail {
+  padding-block: 10px;
 }
 .tool-track {
   display: flex;
@@ -1372,11 +1370,7 @@ footer small:before,
   gap: 1vw;
   padding-right: 1vw;
   flex: none;
-  animation: slide 46s linear infinite;
-}
-.tool-track.reverse {
-  animation-direction: reverse;
-  animation-duration: 50s;
+  animation: slide 64s linear infinite;
 }
 .tools .rail:hover .tool-track {
   animation-play-state: paused;
@@ -1393,13 +1387,15 @@ footer small:before,
   align-items: center;
   justify-content: center;
   gap: 0.45vw;
-  color: var(--brand, var(--ink));
+  color: #848983;
   transition:
+    color 0.28s var(--ease),
     border-color 0.3s var(--ease),
     transform 0.32s var(--ease),
     box-shadow 0.32s var(--ease);
 }
 .tool-card:hover {
+  color: var(--brand, var(--ink));
   border-color: color-mix(in srgb, var(--brand, var(--green)) 45%, #d6dad4);
   transform: translateY(-4px) scale(1.04);
   box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--brand, #005840) 38%, transparent);
@@ -3127,11 +3123,8 @@ dialog .close {
     padding: 112vw 5% 6vw;
   }
   .tools {
-    margin: 10px auto 56px;
+    margin: 34px auto 56px;
     gap: 14px;
-  }
-  .tools-rows {
-    gap: 10px;
   }
   .tool-track {
     gap: 10px;

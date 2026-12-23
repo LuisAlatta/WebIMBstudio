@@ -10,10 +10,6 @@ interface Props {
 }
 const { lang } = Astro.props
 const tr = translate(lang)
-
-const split = Math.ceil(techTools.length / 2)
-const row1 = techTools.slice(0, split)
-const row2 = techTools.slice(split)
 ---
 <section id="about">
   <div class="profile reveal">
@@ -40,40 +36,21 @@ const row2 = techTools.slice(split)
 </section>
 <div class="tools wrap">
   <small>{tr("Tools we use", "Herramientas que usamos")}</small>
-  <div class="tools-rows">
-    <div class="rail">
-      {[0, 1].map((dup) => (
-        <div class="tool-track" aria-hidden={dup === 1}>
-          {row1.map((tool) => (
-            <div class="tool-card" style={`--brand:${tool.color}`} title={tool.name} aria-label={tool.name}>
-              <svg
-                class:list={{ 'is-stroke': tool.stroke }}
-                viewBox={tool.viewBox}
-                aria-hidden="true"
-                set:html={tool.svg}
-              />
-              <span>{tool.name}</span>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-    <div class="rail">
-      {[0, 1].map((dup) => (
-        <div class="tool-track reverse" aria-hidden={dup === 1}>
-          {row2.map((tool) => (
-            <div class="tool-card" style={`--brand:${tool.color}`} title={tool.name} aria-label={tool.name}>
-              <svg
-                class:list={{ 'is-stroke': tool.stroke }}
-                viewBox={tool.viewBox}
-                aria-hidden="true"
-                set:html={tool.svg}
-              />
-              <span>{tool.name}</span>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
+  <div class="rail">
+    {[0, 1].map((dup) => (
+      <div class="tool-track" aria-hidden={dup === 1}>
+        {techTools.map((tool) => (
+          <div class="tool-card" style={`--brand:${tool.color}`} title={tool.name} aria-label={tool.name}>
+            <svg
+              class:list={{ 'is-stroke': tool.stroke }}
+              viewBox={tool.viewBox}
+              aria-hidden="true"
+              set:html={tool.svg}
+            />
+            <span>{tool.name}</span>
+          </div>
+        ))}
+      </div>
+    ))}
   </div>
 </div>
