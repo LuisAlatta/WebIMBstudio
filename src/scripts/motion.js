@@ -1,7 +1,5 @@
 import { $, all, clamp, reduced, tr, mobile } from './helpers.js'
-import { carousel } from './carousel.js'
 import { initHeroLens } from './heroLens.js'
-import { initReel3D } from './reel3d.js'
 import { initStrata } from './strata.js'
 
 function typewriter(selector, words, delay) {
@@ -49,8 +47,6 @@ typewriter(
 
 initHeroLens()
 initStrata()
-const reel3d = initReel3D()
-const reel = reel3d || carousel('#reel', false)
 const stages = all('.step').map((el) => [Number(el.dataset.x), Number(el.dataset.y)])
 const path = $('.route path'),
   tip = $('.route .route-tip'),
@@ -184,7 +180,6 @@ function animate(t) {
   const delta = scrollY - lastScroll
   lastTime = t
   lastScroll = scrollY
-  reel(dt, delta, t)
   pendulum(dt, delta)
   if (delta || refresh) {
     refresh = false
