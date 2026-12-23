@@ -108,8 +108,8 @@ function detail(title, subtitle, description, labels = '') {
 }
 
 function study(id) {
-  const { title, category, year, images, description, tags: itemTags } = projects[id]
-  detail(title, category + ' · ' + year, description, itemTags.join('|'))
+  const { title, category, images, description, tags: itemTags } = projects[id]
+  detail(title, category, description, itemTags.join('|'))
   $('#detail').insertAdjacentHTML(
     'beforeend',
     '<img src="' +
