@@ -892,7 +892,7 @@ h1 {
   transform: translateX(0.16em);
 }
 #services {
-  margin-block: 13vw 9vw;
+  margin-block: 13vw 2.2vw;
 }
 .service {
   display: grid;
@@ -1098,8 +1098,9 @@ h1 {
 }
 .strata-paper {
   display: grid;
-  place-items: center;
-  padding: clamp(28px, 6vw, 96px);
+  justify-items: center;
+  align-content: start;
+  padding: clamp(92px, 12.5svh, 155px) clamp(28px, 6vw, 96px) clamp(28px, 6vw, 96px);
   background: var(--paper);
   color: var(--ink);
   z-index: 3;
@@ -3059,7 +3060,9 @@ dialog .close {
   .cards article {
     border-radius: 20px;
   }
-  #services,
+  #services {
+    margin-block: 96px 24px;
+  }
   #support {
     margin-block: 96px;
   }
