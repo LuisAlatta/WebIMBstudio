@@ -2200,7 +2200,7 @@ footer {
   position: relative;
   isolation: isolate;
   color: white;
-  padding: 4.5vw 0 0.8vw;
+  padding: 4.5vw 0 3.2vw;
   background:
     radial-gradient(ellipse at top left, #1e201b, transparent 72%),
     linear-gradient(#ffffff07 1px, transparent 1px),
@@ -2263,12 +2263,6 @@ footer {
 }
 .legal a {
   margin-left: auto;
-}
-#dots {
-  display: block;
-  width: 100%;
-  height: 18vw;
-  margin-top: 4.2vw;
 }
 .chat-anchor {
   position: fixed;
@@ -3054,7 +3048,7 @@ dialog .close {
     width: 49.6%;
   }
   footer {
-    padding-top: 48px;
+    padding: 48px 0 36px;
   }
   .columns {
     grid-template-columns: 1fr 1fr;
@@ -3081,10 +3075,6 @@ dialog .close {
   .legal {
     padding-top: 18px;
     gap: 14px;
-  }
-  #dots {
-    height: 22vw;
-    margin-top: 28px;
   }
   .chat-anchor {
     right: 14px;

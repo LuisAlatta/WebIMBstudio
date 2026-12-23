@@ -1,7 +1,6 @@
 import { $, all, clamp, reduced, tr, mobile } from './helpers.js'
 import { carousel } from './carousel.js'
 import { initReel3D } from './reel3d.js'
-import { drawDots } from './particles.js'
 
 function typewriter(selector, words, delay) {
   const target = $(selector)
@@ -187,7 +186,6 @@ function animate(t) {
   hero(dt, delta, t - started)
   reel(dt, delta, t)
   pendulum(dt, delta)
-  drawDots()
   if (delta || refresh) {
     refresh = false
     route()
