@@ -564,9 +564,9 @@ h1 {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(340px, 42vw, 980px);
-  margin: calc(min(2.6vw, 4svh) - clamp(56px, 9.5vw, 250px)) 0
-    calc(min(2.1vw, 3.2svh) - clamp(56px, 9.5vw, 250px));
+  height: clamp(380px, 50vw, 1280px);
+  margin: calc(min(2.6vw, 4svh) - clamp(78px, 13.5vw, 340px)) 0
+    calc(min(2.1vw, 3.2svh) - clamp(78px, 13.5vw, 340px));
   overflow: hidden;
 }
 #hero-lens-canvas {

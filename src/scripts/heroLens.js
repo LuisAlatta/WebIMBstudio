@@ -89,10 +89,10 @@ void main() {
   vec2 tanDir = vec2(-radDir.y, radDir.x);
   float az = atan(rot.y, rot.x);
 
-  // Deep symmetrical S-fold wave (curls down on left, up on right)
+  // Deep symmetrical S-fold wave (curls down on left, up on right) with full vertical headroom
   float wave = 0.72 * sin(2.0 * az) + 0.12 * sin(az);
   float cappedR = min(dist, 0.85);
-  vec2 disp = tanDir * wave * rim * 0.68 * cappedR * uLensStrength;
+  vec2 disp = tanDir * wave * rim * 0.56 * cappedR * uLensStrength;
   vec2 uvOffset = vec2(disp.x / aspect, disp.y);
 
   // Silky 24-tap optical blur + RGB chromatic dispersion along refractive glass rims
