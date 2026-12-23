@@ -420,29 +420,48 @@ nav .current {
   display: none;
 }
 .actions {
-  gap: 1.75vw;
-  font-size: 1.14vw;
+  gap: clamp(14px, 1.5vw, 24px);
+  font-size: clamp(13px, 1.02vw, 16px);
 }
 .call {
-  gap: 0.19em;
-  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #161715;
   font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
-  border-radius: 5em;
-  box-shadow: 0 0.35em 1.35em #c5d80038;
+  box-shadow: none;
+  transition: transform 0.32s var(--ease);
+}
+.call:hover {
+  transform: translateY(-1px);
+}
+.call:active {
+  transform: scale(0.98);
 }
 .call span,
 .call b,
 .circle {
-  height: 3.48em;
-  display: grid;
-  place-items: center;
+  height: 3.35em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--lime);
-  border-radius: 5em;
-  transition: 0.38s var(--ease);
+  border-radius: 999px;
+  transition:
+    background 0.32s var(--ease),
+    transform 0.38s var(--ease),
+    box-shadow 0.32s var(--ease);
+}
+.call span,
+.call b {
+  box-shadow: 0 6px 20px rgba(231, 255, 37, 0.22);
 }
 .call span {
   padding: 0 1.55em;
+  line-height: 1;
 }
 .call b,
 .circle {
@@ -452,8 +471,8 @@ nav .current {
   font-size: inherit;
 }
 .call svg {
-  width: 1.54em;
-  height: 1.54em;
+  width: 1.32em;
+  height: 1.32em;
 }
 .book .call {
   gap: 5px;
@@ -463,7 +482,7 @@ nav .current {
 .book .call span,
 .book .call b {
   height: calc(var(--bar) - 12px);
-  box-shadow: 0 0 18px rgba(231, 255, 37, 0.24);
+  box-shadow: 0 0 16px rgba(231, 255, 37, 0.22);
 }
 .book .call span {
   padding: 0 clamp(16px, 1.35vw, 22px);
@@ -476,7 +495,8 @@ nav .current {
 }
 .call:hover span,
 .call:hover b {
-  background: #cfe611;
+  background: #d8f214;
+  box-shadow: 0 8px 26px rgba(231, 255, 37, 0.3);
 }
 .call:hover b {
   transform: translateX(0.26em) rotate(-42deg);
@@ -2038,7 +2058,7 @@ blockquote:after {
   grid-template-rows: 1fr;
 }
 .brand-lockup {
-  margin: 2vw auto 4.2vw;
+  margin: 1.4vw auto 2.8vw;
 }
 .lockup-word {
   display: flex;
@@ -2090,9 +2110,12 @@ blockquote:after {
   background: var(--line);
 }
 #contact {
-  width: 86%;
+  width: min(74vw, 1060px);
   margin: auto;
-  min-height: 54vw;
+  min-height: clamp(380px, 33vw, 490px);
+  padding: clamp(38px, 3.8vw, 56px) clamp(28px, 4.2vw, 64px);
+  border-radius: clamp(24px, 2.3vw, 36px);
+  box-shadow: 0 24px 60px rgba(12, 16, 13, 0.18);
   position: relative;
   isolation: isolate;
 }
@@ -2103,31 +2126,74 @@ blockquote:after {
   z-index: -1;
   background-image:
     linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
-  background-size: 5.7vw 5.7vw;
+  background-size: 5.2vw 5.2vw;
   mask-image: radial-gradient(#000, transparent 78%);
 }
+#contact:after {
+  content: '';
+  position: absolute;
+  width: 48%;
+  aspect-ratio: 1;
+  bottom: -28%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 255, 37, 0.08) 0%, rgba(0, 88, 64, 0.09) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+  animation: review-glow 8s ease-in-out infinite alternate;
+}
 #contact h2 {
-  font-size: 7.3vw;
+  font-size: clamp(34px, 4.8vw, 72px);
   text-transform: uppercase;
-  line-height: 0.96;
-  margin: 3.2vw 0 2.1vw;
-  letter-spacing: -0.048em;
+  line-height: 0.98;
+  margin: clamp(20px, 2vw, 28px) 0 clamp(14px, 1.3vw, 18px);
+  letter-spacing: -0.045em;
 }
 #contact .typed {
   color: var(--lime);
-  background: linear-gradient(90deg, transparent, #dfff0014);
+  padding: 0 0.08em;
+  border-radius: 0.12em;
+  background: linear-gradient(90deg, transparent 0%, rgba(231, 255, 37, 0.14) 100%);
 }
 #contact p {
   color: #bfbfba;
-  margin-bottom: 3vw;
+  font-size: clamp(14px, 1.06vw, 17px);
+  line-height: 1.5;
+  margin-bottom: clamp(22px, 2.2vw, 32px);
+}
+#contact .more.message {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  line-height: 1;
+  padding: 0.85em 1.25em;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+#contact .more.message:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 .trust {
-  font-size: 0.97vw;
+  font-size: clamp(12px, 0.88vw, 14px);
   color: var(--ink);
   background: var(--paper);
   padding: 0.36em 1.2em 0.36em 0.55em;
   border-radius: 3em;
-  gap: 0.9em;
+  gap: 0.85em;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.trust:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 .trust-avatars {
   display: flex;
@@ -3018,8 +3084,8 @@ dialog .close {
   #contact {
     width: 92%;
     border-radius: 24px;
-    padding: 48px 4%;
-    min-height: 400px;
+    padding: 36px 20px;
+    min-height: 340px;
   }
   .trust {
     font-size: 11px;
